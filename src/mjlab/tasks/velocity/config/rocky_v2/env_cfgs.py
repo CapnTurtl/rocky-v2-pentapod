@@ -857,8 +857,8 @@ def rocky_v2_velocity_env_cfg(play: bool = False):
             params={
                 "min_air_time": 0.05,
                 "max_air_time": 0.6,
-                "min_clearance": 0.005,
-                "target_clearance": 0.03,
+                "min_clearance": 0.05,
+                "target_clearance": 0.07,
                 "min_support": 3,
                 "command_name": "twist",
                 "command_threshold": 0.02,
@@ -941,3 +941,4 @@ def rocky_v2_velocity_env_cfg(play: bool = False):
         cfg.commands["twist"].ranges.ang_vel_z = (0.0, 0.0)
 
     return cfg
+

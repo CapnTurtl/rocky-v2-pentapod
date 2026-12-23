@@ -1,16 +1,16 @@
 # Rocky V2 Pentapod
 
-Rocky is my five-legged robot. I designed the robot and wrote its URDF; this repo holds the MuJoCo model and the reinforcement-learning task I’ve been using to teach it to walk.
+Rocky is my five-legged robot. I designed the robot and wrote its URDF; this repo holds the MuJoCo model and reinforcement-learning task I’ve been using to teach it to walk.
 
-The idea came from Rocky, the pentapod robot in *Project Hail Mary*. I wanted to build my own five-legged machine and see if reinforcement learning could discover a steady, useful gait for it. The design has five articulated limbs, claws and grippers at the feet, and protected worm gear parts that should never touch the ground.
+The idea came from Rocky, the pentapod robot in *Project Hail Mary*. I’m exploring whether a gripper can also work as a reliable foot: two limbs have grippers at their ends, while the other three have regular feet. The first goal is a steady walking gait that uses all five limbs and makes useful contact at the feet. If that works, a later stage will explore simple pick-and-place manipulation with the grippers. This is still early-stage simulation work.
 
 ## Training progress
 
-[![Rocky V2 across six saved training stages](media/rocky-v2-training-stages.jpg)](media/rocky-v2-training-progress.mp4)
+[![Rocky V2 across saved policies from iteration 0 to 22,249](media/rocky-v2-training-stages-full.jpg)](media/rocky-v2-training-progress-full.mp4)
 
-[Watch the 30-second progress video](media/rocky-v2-training-progress.mp4). It shows selected checkpoints from iteration 14,050 through 22,249; each stage is replayed in the same MuJoCo scene.
+[Watch the 40-second progress video](media/rocky-v2-training-progress-full.mp4). It replays selected saved checkpoints from iteration 0 through 22,249 in the same MuJoCo scene. Training was resumed and reward settings were tuned between checkpoints, so this shows milestones across the project rather than one uninterrupted run.
 
-The goal is a smooth forward gait with all five legs contributing. I’m tuning foot lift, body stability, knee clearance, and claw contact at the tips. The policy can move forward in simulation, but the gait is still uneven and needs more work.
+The current goal is a smooth forward gait with all five legs contributing, modest foot lift, stable body posture, and contact near the claw or foot tips. The policy can move forward in simulation, but the gait is still uneven and needs more work.
 
 ## What’s in the repo
 

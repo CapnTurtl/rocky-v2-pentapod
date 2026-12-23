@@ -1,0 +1,217 @@
+<mujoco model="rocky_pentapod">
+  <!-- Keep 90-degree shoulders within safe travel: joint_0 +/-45 deg, joint_1 +/-20 deg, joint_4 +/-25 deg, joints_2/3 +/-30 deg for limb clearance. -->
+  <!-- Generated from robot_pentapod.urdf. Base frame re-centred on the body COM and re-oriented so +Z = shoulder yaw axis
+       (body "up") and +X points toward leg 1's shoulder. Collision meshes are in group 3, visuals in group 1.
+       Per-leg masks filter same-leg links while enabling cross-limb and floor contact. -->
+  <compiler angle="radian" meshdir="meshes" autolimits="true" balanceinertia="true"/>
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10"/>
+  <default>
+    <joint limited="true"/>
+  </default>
+  <visual>
+    <global offwidth="1280" offheight="720"/>
+    <headlight ambient="0.4 0.4 0.4" diffuse="0.6 0.6 0.6"/>
+  </visual>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.2 0.25 0.3" rgb2="0.25 0.3 0.35" width="256" height="256"/>
+    <material name="grid" texture="grid" texrepeat="8 8" reflectance="0.1"/>
+    <mesh name="Base_Link_vis" file="../_fixed_vis/Base_Link.obj"/>
+    <mesh name="Base_Link_col" file="Base_Link.collision.obj"/>
+    <mesh name="Shoulder1_vis" file="../_fixed_vis/Shoulder1.obj"/>
+    <mesh name="Shoulder1_col" file="Shoulder1.collision.obj"/>
+    <mesh name="Limb1_vis" file="../_fixed_vis/Limb1.obj"/>
+    <mesh name="Limb1_col" file="Limb1.collision.obj"/>
+    <mesh name="Claw1_vis" file="../_fixed_vis/Claw1.obj"/>
+    <mesh name="Claw1_col" file="Claw1.collision.obj"/>
+    <mesh name="Shoulder2_vis" file="../_fixed_vis/Shoulder2.obj"/>
+    <mesh name="Shoulder2_col" file="Shoulder2.collision.obj"/>
+    <mesh name="Limb2_vis" file="../_fixed_vis/Limb2.obj"/>
+    <mesh name="Limb2_col" file="Limb2.collision.obj"/>
+    <mesh name="Wrist2_vis" file="../_fixed_vis/Wrist2.obj"/>
+    <mesh name="Wrist2_col" file="Wrist2.collision.obj"/>
+    <mesh name="Worm2_vis" file="../_fixed_vis/Worm2.obj"/>
+    <mesh name="Worm2_col" file="Worm2.collision.obj"/>
+    <mesh name="Claw2_1_vis" file="../_fixed_vis/Claw2_1.obj"/>
+    <mesh name="Claw2_1_col" file="Claw2_1.collision.obj"/>
+    <mesh name="Claw2_2_vis" file="../_fixed_vis/Claw2_2.obj"/>
+    <mesh name="Claw2_2_col" file="Claw2_2.collision.obj"/>
+    <mesh name="Claw2_3_vis" file="../_fixed_vis/Claw2_3.obj"/>
+    <mesh name="Claw2_3_col" file="Claw2_3.collision.obj"/>
+    <mesh name="Shoulder3_vis" file="../_fixed_vis/Shoulder3.obj"/>
+    <mesh name="Shoulder3_col" file="Shoulder3.collision.obj"/>
+    <mesh name="Limb3_vis" file="../_fixed_vis/Limb3.obj"/>
+    <mesh name="Limb3_col" file="Limb3.collision.obj"/>
+    <mesh name="Wrist3_vis" file="../_fixed_vis/Wrist3.obj"/>
+    <mesh name="Wrist3_col" file="Wrist3.collision.obj"/>
+    <mesh name="Worm3_vis" file="../_fixed_vis/Worm3.obj"/>
+    <mesh name="Worm3_col" file="Worm3.collision.obj"/>
+    <mesh name="Claw3_1_vis" file="../_fixed_vis/Claw3_1.obj"/>
+    <mesh name="Claw3_1_col" file="Claw3_1.collision.obj"/>
+    <mesh name="Claw3_2_vis" file="../_fixed_vis/Claw3_2.obj"/>
+    <mesh name="Claw3_2_col" file="Claw3_2.collision.obj"/>
+    <mesh name="Claw3_3_vis" file="../_fixed_vis/Claw3_3.obj"/>
+    <mesh name="Claw3_3_col" file="Claw3_3.collision.obj"/>
+    <mesh name="Shoulder4_vis" file="../_fixed_vis/Shoulder4.obj"/>
+    <mesh name="Shoulder4_col" file="Shoulder4.collision.obj"/>
+    <mesh name="Limb4_vis" file="../_fixed_vis/Limb4.obj"/>
+    <mesh name="Limb4_col" file="Limb4.collision.obj"/>
+    <mesh name="Claw4_vis" file="../_fixed_vis/Claw4.obj"/>
+    <mesh name="Claw4_col" file="Claw4.collision.obj"/>
+    <mesh name="Shoulder5_vis" file="../_fixed_vis/Shoulder5.obj"/>
+    <mesh name="Shoulder5_col" file="Shoulder5.collision.obj"/>
+    <mesh name="Limb5_vis" file="../_fixed_vis/Limb5.obj"/>
+    <mesh name="Limb5_col" file="Limb5.collision.obj"/>
+    <mesh name="Claw5_vis" file="../_fixed_vis/Claw5.obj"/>
+    <mesh name="Claw5_col" file="Claw5.collision.obj"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="0 0 0.05" material="grid" contype="128" conaffinity="95" friction="1.0 0.005 0.0001"/>
+    <body name="Base_Link" pos="0 0 0.333">
+      <freejoint name="root"/>
+      <inertial pos="0 0 0" mass="1.256262" fullinertia="0.0068326804 0.0070318878 0.0067784319 0.00060296383 0.00028331065 -0.00093967475"/>
+      <geom name="Base_Link_vis" type="mesh" mesh="Base_Link_vis" pos="0.54518826 -1.5938588 -0.90524658" quat="-0.19729689 0.12081508 0.77731885 0.58502398" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+      <geom name="Base_Link_col" type="mesh" mesh="Base_Link_col" pos="0.54518826 -1.5938588 -0.90524658" quat="-0.19729689 0.12081508 0.77731885 0.58502398" contype="64" conaffinity="128" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+      <body name="Shoulder1" pos="0.086511304 0 0.073909538" quat="-0.31956257 1.0816099e-16 2.1346472e-17 0.94756518">
+        <inertial pos="-0.033474 0.038969 0.003803" mass="0.063163" fullinertia="5.7e-05 5.5e-05 5.9e-05 4e-06 -3e-06 3e-06"/>
+        <joint name="joint_0" type="hinge" axis="0 0 1" range="-0.785398 0.785398" damping="0.05" armature="0.005" frictionloss="0.01"/>
+        <geom name="Shoulder1_vis" type="mesh" mesh="Shoulder1_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+        <geom name="Shoulder1_col" type="mesh" mesh="Shoulder1_col" pos="0 0 0" quat="1 0 0 0" contype="1" conaffinity="158" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+        <body name="Limb1" pos="-0.057254 0.066828 0.002554" quat="-0.20543404 0.63224621 0.28288375 0.69140319">
+          <inertial pos="-0.053787 -0.078148 0.003558" mass="0.12404" fullinertia="0.000522 0.000265 0.000742 -0.000339 1e-06 2e-06"/>
+          <joint name="joint_5" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping="0.05" armature="0.005" frictionloss="0.01"/>
+          <geom name="Limb1_vis" type="mesh" mesh="Limb1_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+          <geom name="Limb1_col" type="mesh" mesh="Limb1_col" pos="0 0 0" quat="1 0 0 0" contype="1" conaffinity="158" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+          <body name="Claw1" pos="-0.108419 -0.156881 -0.001" quat="1 0 0 0">
+            <inertial pos="-0.090551 0.010239 -0.000248" mass="0.149229" fullinertia="0.000109 0.000633 0.000631 6.1e-05 2e-06 0"/>
+            <joint name="joint_10" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping="0.05" armature="0.005" frictionloss="0.01"/>
+            <geom name="Claw1_vis" type="mesh" mesh="Claw1_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+            <geom name="Claw1_col" type="mesh" mesh="Claw1_col" pos="0 0 0" quat="1 0 0 0" contype="1" conaffinity="158" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+            <site name="Claw1_tip" pos="-0.2075 0.0249 -0.0140" size="0.004" rgba="0.1 0.9 0.2 0.9" group="4"/>
+          </body>
+        </body>
+      </body>
+      <body name="Shoulder2" pos="0.011190997 -0.07611821 0.06511095" quat="-0.31956257 1.0816099e-16 2.1346472e-17 0.94756518">
+        <inertial pos="0.025101 0.044822 0.003805" mass="0.063163" fullinertia="5.8e-05 5.4e-05 5.9e-05 -4e-06 2e-06 4e-06"/>
+        <joint name="joint_1" type="hinge" axis="0 0 1" range="-0.209440 0.209440" damping="0.05" armature="0.005" frictionloss="0.01"/>
+        <geom name="Shoulder2_vis" type="mesh" mesh="Shoulder2_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+        <geom name="Shoulder2_col" type="mesh" mesh="Shoulder2_col" pos="0 0 0" quat="1 0 0 0" contype="2" conaffinity="157" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+        <body name="Limb2" pos="0.043112 0.076716 0.002548" quat="0.43897435 0.70338622 0.11773794 0.54652276">
+          <inertial pos="-0.046547 -0.082665 0.005105" mass="0.12404" fullinertia="0.00058 0.000207 0.000742 -0.00031 1e-06 2e-06"/>
+          <joint name="joint_6" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping="0.05" armature="0.005" frictionloss="0.01"/>
+          <geom name="Limb2_vis" type="mesh" mesh="Limb2_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+          <geom name="Limb2_col" type="mesh" mesh="Limb2_col" pos="0 0 0" quat="1 0 0 0" contype="2" conaffinity="157" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+          <body name="Wrist2" pos="-0.093883 -0.165989 0.002193" quat="1 0 0 0">
+            <inertial pos="-0.037112 -0.040755 -0.001909" mass="0.175244" fullinertia="0.000205 0.000194 0.00026 -6e-05 0 1e-06"/>
+            <joint name="joint_22" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping="0.05" armature="0.005" frictionloss="0.01"/>
+            <geom name="Wrist2_vis" type="mesh" mesh="Wrist2_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+            <geom name="Wrist2_col" type="mesh" mesh="Wrist2_col" pos="0 0 0" quat="1 0 0 0" contype="2" conaffinity="157" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+            <body name="Worm2" pos="-0.075108 -0.074798 -0.001247" quat="-0.43323348 0.70168779 0.087373658 0.55884599">
+              <inertial pos="0 2e-06 -0.011174" mass="0.020204" fullinertia="4e-06 4e-06 2e-06 0 0 0"/>
+              <geom name="Worm2_vis" type="mesh" mesh="Worm2_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+              <geom name="Worm2_col" type="mesh" mesh="Worm2_col" pos="0 0 0" quat="1 0 0 0" contype="2" conaffinity="157" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+              <body name="Claw2_1" pos="0.012427 -0.024453 -0.021357" quat="0.66550594 0.51659041 -0.48283973 -0.23896023">
+                <inertial pos="-0.010717 -0.029183 0.000121" mass="0.025418" fullinertia="1.8e-05 6e-06 2.3e-05 -8e-06 0 0"/>
+                <geom name="Claw2_1_vis" type="mesh" mesh="Claw2_1_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+                <geom name="Claw2_1_col" type="mesh" mesh="Claw2_1_col" pos="0 0 0" quat="1 0 0 0" contype="2" conaffinity="157" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+                <site name="Claw2_1_tip" pos="-0.0373 -0.0708 0.0092" size="0.004" rgba="0.1 0.9 0.2 0.9" group="4"/>
+              </body>
+              <body name="Claw2_2" pos="-0.016396 0.000891 -0.029157" quat="0.24643763 -0.21356331 0.674085 0.66277343">
+                <inertial pos="-0.009843 -0.037171 0.025588" mass="0.025418" fullinertia="1.4e-05 1e-05 2.2e-05 1e-05 1e-06 -1e-06"/>
+                <geom name="Claw2_2_vis" type="mesh" mesh="Claw2_2_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+                <geom name="Claw2_2_col" type="mesh" mesh="Claw2_2_col" pos="0 0 0" quat="1 0 0 0" contype="2" conaffinity="157" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+                <site name="Claw2_2_tip" pos="0.0145 -0.0791 0.0190" size="0.004" rgba="0.1 0.9 0.2 0.9" group="4"/>
+              </body>
+              <body name="Claw2_3" pos="0.008099 0.013757 -0.028936" quat="0.44640924 0.70279561 0.077962945 0.54837843">
+                <inertial pos="-0.038488 0.00476 -0.025357" mass="0.025418" fullinertia="1.3e-05 1.2e-05 2.2e-05 -1e-05 0 1e-06"/>
+                <geom name="Claw2_3_vis" type="mesh" mesh="Claw2_3_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+                <geom name="Claw2_3_col" type="mesh" mesh="Claw2_3_col" pos="0 0 0" quat="1 0 0 0" contype="2" conaffinity="157" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+                <site name="Claw2_3_tip" pos="-0.0770 -0.0248 -0.0191" size="0.004" rgba="0.1 0.9 0.2 0.9" group="4"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="Shoulder3" pos="-0.085853509 -0.022798555 0.062110563" quat="-0.31956257 1.0816099e-16 2.1346472e-17 0.94756518">
+        <inertial pos="0.048085 -0.018082 0.003805" mass="0.063163" fullinertia="5.3e-05 5.9e-05 5.9e-05 3e-06 4e-06 -2e-06"/>
+        <joint name="joint_2" type="hinge" axis="0 0 1" range="-0.523599 0.523599" damping="0.05" armature="0.005" frictionloss="0.01"/>
+        <geom name="Shoulder3_vis" type="mesh" mesh="Shoulder3_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+        <geom name="Shoulder3_col" type="mesh" mesh="Shoulder3_col" pos="0 0 0" quat="1 0 0 0" contype="4" conaffinity="155" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+        <body name="Limb3" pos="0.082322 -0.031097 0.002548" quat="0.69939641 0.64900126 -0.29565451 0.047227582">
+          <inertial pos="-0.026169 -0.091189 0.005105" mass="0.12404" fullinertia="0.0007 8.7e-05 0.000742 -0.000193 1e-06 2e-06"/>
+          <joint name="joint_7" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping="0.05" armature="0.005" frictionloss="0.01"/>
+          <geom name="Limb3_vis" type="mesh" mesh="Limb3_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+          <geom name="Limb3_col" type="mesh" mesh="Limb3_col" pos="0 0 0" quat="1 0 0 0" contype="4" conaffinity="155" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+          <body name="Wrist3" pos="-0.052953 -0.183201 0.002193" quat="1 0 0 0">
+            <inertial pos="-0.026682 -0.048233 -0.001909" mass="0.175244" fullinertia="0.000231 0.000167 0.00026 -5.1e-05 0 1e-06"/>
+            <joint name="joint_21" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping="0.05" armature="0.005" frictionloss="0.01"/>
+            <geom name="Wrist3_vis" type="mesh" mesh="Wrist3_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+            <geom name="Wrist3_col" type="mesh" mesh="Wrist3_col" pos="0 0 0" quat="1 0 0 0" contype="4" conaffinity="155" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+            <body name="Worm3" pos="-0.055775 -0.09014 -0.001247" quat="0.70588582 -0.62212337 0.33609875 -0.041537391">
+              <inertial pos="0.000172 -5.4e-05 -0.011652" mass="0.019897" fullinertia="4e-06 4e-06 2e-06 0 0 0"/>
+              <geom name="Worm3_vis" type="mesh" mesh="Worm3_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+              <geom name="Worm3_col" type="mesh" mesh="Worm3_col" pos="0 0 0" quat="1 0 0 0" contype="4" conaffinity="155" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+              <body name="Claw3_1" pos="-0.013164 -0.008364 -0.029016" quat="-0.25899962 -0.13940108 0.69322953 0.65796608">
+                <inertial pos="-0.034353 -0.017625 -0.025259" mass="0.025418" fullinertia="2.2e-05 2e-06 2.2e-05 -3e-06 0 1e-06"/>
+                <geom name="Claw3_1_vis" type="mesh" mesh="Claw3_1_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+                <geom name="Claw3_1_col" type="mesh" mesh="Claw3_1_col" pos="0 0 0" quat="1 0 0 0" contype="4" conaffinity="155" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+                <site name="Claw3_1_tip" pos="-0.0493 -0.0637 -0.0187" size="0.004" rgba="0.1 0.9 0.2 0.9" group="4"/>
+              </body>
+              <body name="Claw3_2" pos="0.01449 -0.006699 -0.028936" quat="0.70659563 0.61650975 -0.3462883 0.026884026">
+                <inertial pos="-0.03857 -0.004034 -0.025357" mass="0.025418" fullinertia="1.7e-05 7e-06 2.2e-05 -9e-06 0 1e-06"/>
+                <geom name="Claw3_2_vis" type="mesh" mesh="Claw3_2_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+                <geom name="Claw3_2_col" type="mesh" mesh="Claw3_2_col" pos="0 0 0" quat="1 0 0 0" contype="4" conaffinity="155" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+                <site name="Claw3_2_tip" pos="-0.0694 -0.0415 -0.0191" size="0.004" rgba="0.1 0.9 0.2 0.9" group="4"/>
+              </body>
+              <body name="Claw3_3" pos="-0.000941 0.020537 -0.033309" quat="0.19301796 0.66978934 0.22667632 0.68025301">
+                <inertial pos="-0.035524 0.017943 -0.025436" mass="0.025418" fullinertia="9e-06 1.5e-05 2.2e-05 -1e-05 1e-06 1e-06"/>
+                <geom name="Claw3_3_vis" type="mesh" mesh="Claw3_3_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+                <geom name="Claw3_3_col" type="mesh" mesh="Claw3_3_col" pos="0 0 0" quat="1 0 0 0" contype="4" conaffinity="155" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+                <site name="Claw3_3_tip" pos="-0.0787 -0.0031 -0.0199" size="0.004" rgba="0.1 0.9 0.2 0.9" group="4"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="Shoulder4" pos="-0.066201339 0.085473894 0.071509973" quat="-0.31956257 1.0816099e-16 2.1346472e-17 0.94756518">
+        <inertial pos="0.004176 -0.051202 0.006202" mass="0.063163" fullinertia="6e-05 5.2e-05 5.9e-05 1e-06 1e-06 -4e-06"/>
+        <joint name="joint_3" type="hinge" axis="0 0 1" range="-0.523599 0.523599" damping="0.05" armature="0.005" frictionloss="0.01"/>
+        <geom name="Shoulder4_vis" type="mesh" mesh="Shoulder4_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+        <geom name="Shoulder4_col" type="mesh" mesh="Shoulder4_col" pos="0 0 0" quat="1 0 0 0" contype="8" conaffinity="151" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+        <body name="Limb4" pos="0.007039 -0.087718 0.004953" quat="0.17558089 0.68058669 0.23883716 0.67002233">
+          <inertial pos="-0.092098 0.022762 -0.003558" mass="0.12404" fullinertia="7.2e-05 0.000715 0.000742 0.000168 -2e-06 0"/>
+          <joint name="joint_8" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping="0.05" armature="0.005" frictionloss="0.01"/>
+          <geom name="Limb4_vis" type="mesh" mesh="Limb4_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+          <geom name="Limb4_col" type="mesh" mesh="Limb4_col" pos="0 0 0" quat="1 0 0 0" contype="8" conaffinity="151" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+          <body name="Claw4" pos="-0.185216 0.045402 0.001" quat="1 0 0 0">
+            <inertial pos="-0.060941 -0.067753 0.000248" mass="0.149229" fullinertia="0.0004 0.000342 0.000631 -0.000267 -1e-06 -1e-06"/>
+            <joint name="joint_11" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping="0.05" armature="0.005" frictionloss="0.01"/>
+            <geom name="Claw4_vis" type="mesh" mesh="Claw4_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+            <geom name="Claw4_col" type="mesh" mesh="Claw4_col" pos="0 0 0" quat="1 0 0 0" contype="8" conaffinity="151" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+            <site name="Claw4_tip" pos="-0.1387 -0.1563 0.0140" size="0.004" rgba="0.1 0.9 0.2 0.9" group="4"/>
+          </body>
+        </body>
+      </body>
+      <body name="Shoulder5" pos="0.042844143 0.10024073 0.0715101" quat="-0.31956257 1.0816099e-16 2.1346472e-17 0.94756518">
+        <inertial pos="-0.047406 -0.019794 0.006202" mass="0.063163" fullinertia="5.3e-05 5.9e-05 5.9e-05 -3e-06 -4e-06 -2e-06"/>
+        <joint name="joint_4" type="hinge" axis="0 0 1" range="-0.436332 0.436332" damping="0.05" armature="0.005" frictionloss="0.01"/>
+        <geom name="Shoulder5_vis" type="mesh" mesh="Shoulder5_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+        <geom name="Shoulder5_col" type="mesh" mesh="Shoulder5_col" pos="0 0 0" quat="1 0 0 0" contype="16" conaffinity="143" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+        <body name="Limb5" pos="-0.08125 -0.033801 0.004953" quat="0.60685476 0.71710392 -0.077481625 0.33389499">
+          <inertial pos="-0.09414 -0.011741 -0.003558" mass="0.12404" fullinertia="4.3e-05 0.000744 0.000742 -9e-05 -2e-06 0"/>
+          <joint name="joint_9" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping="0.05" armature="0.005" frictionloss="0.01"/>
+          <geom name="Limb5_vis" type="mesh" mesh="Limb5_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+          <geom name="Limb5_col" type="mesh" mesh="Limb5_col" pos="0 0 0" quat="1 0 0 0" contype="16" conaffinity="143" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+          <body name="Claw5" pos="-0.189189 -0.023961 0.001" quat="1 0 0 0">
+            <inertial pos="-0.032626 -0.085088 0.000248" mass="0.149229" fullinertia="0.000571 0.00017 0.000631 -0.000179 -1e-06 -2e-06"/>
+            <joint name="joint_12" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping="0.05" armature="0.005" frictionloss="0.01"/>
+            <geom name="Claw5_vis" type="mesh" mesh="Claw5_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0"/>
+            <geom name="Claw5_col" type="mesh" mesh="Claw5_col" pos="0 0 0" quat="1 0 0 0" contype="16" conaffinity="143" group="3" friction="1.0 0.005 0.0001" mass="0"/>
+            <site name="Claw5_tip" pos="-0.0735 -0.1957 0.0140" size="0.004" rgba="0.1 0.9 0.2 0.9" group="4"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+</mujoco>

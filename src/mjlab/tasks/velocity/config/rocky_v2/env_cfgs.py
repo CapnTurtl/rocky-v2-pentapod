@@ -468,8 +468,10 @@ def reward_foot_lift(
     # Continue rewarding visible clearance through slower swings; use the
     # duration limit only as a gentle prompt to land and begin the next step.
     valid_swing = (~in_contact) & (current_air_time >= min_air_time)
+    # Give every swing a useful gradient from the ground up to the target,
+    # then add a small deficit cost below the requested minimum clearance.
     clearance_score = torch.clamp(
-        (relative_clearance - min_clearance) / (target_clearance - min_clearance),
+        relative_clearance / target_clearance,
         min=0.0,
         max=1.0,
     )
@@ -507,12 +509,20 @@ def reward_foot_lift(
             balance_history,
         )
 
-    supported_foot_lift = (
-        clearance_score
-        * valid_swing.float()
+    supported_swing_mask = (
+        valid_swing.float()
         * lift_support_ok.unsqueeze(-1).float()
         * moving.unsqueeze(-1).float()
     )
+    supported_foot_lift = clearance_score * supported_swing_mask
+    clearance_deficit = torch.clamp(
+        (min_clearance - relative_clearance) / min_clearance,
+        min=0.0,
+        max=1.0,
+    )
+    low_clearance_penalty = (
+        clearance_deficit.square() * supported_swing_mask * swing_freshness
+    ).sum(dim=-1)
     balance_decay = 0.995
     balance_history = (
         balance_decay * balance_history
@@ -547,6 +557,11 @@ def reward_foot_lift(
 
     lifted_swing = valid_swing & (relative_clearance >= min_clearance)
     env.extras["log"]["Metrics/foot_clearance_mean"] = relative_clearance.mean()
+    supported_swing_count = supported_swing_mask.sum().clamp_min(1.0)
+    env.extras["log"]["Metrics/foot_under_min_fraction"] = (
+        ((relative_clearance < min_clearance).float() * supported_swing_mask).sum()
+        / supported_swing_count
+    )
     env.extras["log"]["Metrics/max_foot_clearance"] = relative_clearance.max()
     env.extras["log"]["Metrics/foot_lift_balance_min"] = balance_score.mean()
     env.extras["log"]["Metrics/overlong_swing_count"] = overlong_swing_count.mean()
@@ -573,6 +588,7 @@ def reward_foot_lift(
         supported_lift
         + 0.75 * supported_landing_count
         - 1.50 * overlong_swing_count
+        - 0.50 * low_clearance_penalty
         - 0.25 * high_clearance_penalty
     )
 

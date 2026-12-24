@@ -41,6 +41,9 @@ WORM_BODY_EXPR = r"^(Worm2|Worm3)$"
 INTERLIMB_BODY_EXPR = r"^(Shoulder[1-5]|Limb[1-5]|Wrist[23]|Worm[23])$"
 FOOT_BODY_NAMES = ("Claw1", "Gripper2", "Gripper3", "Claw4", "Claw5")
 FOOT_BODY_GROUPS = ((0,), (1, 2, 3), (4, 5, 6), (7,), (8,))
+PROXIMAL_LIFT_JOINT_NAMES = tuple(f"joint_{index}" for index in range(5, 10))
+# At the home pose, positive rotation raises limbs 1–3; negative raises 4–5.
+PROXIMAL_LIFT_UPWARD_SIGNS = (1.0, 1.0, 1.0, -1.0, -1.0)
 FOOT_TIP_TOLERANCE = 0.04
 FOOT_TIP_SITE_SUFFIX = "_tip"
 
@@ -420,13 +423,16 @@ def reward_foot_lift(
     min_support: int = 3,
     command_name: str = "twist",
     command_threshold: float = 0.02,
+    target_lift_angle: float = 0.45,
+    lift_joint_bonus: float = 0.5,
 ):
-    """Reward measured toe clearance during a swing supported by the other legs."""
+    """Reward foot clearance and upward proximal-joint motion during supported swings."""
     contact_sensor = env.scene.sensors.get("feet_ground_contact")
     height_sensor = env.scene.sensors.get("foot_height_scan")
     if contact_sensor is None or height_sensor is None:
         raise RuntimeError("Rocky V2 requires foot contact and height sensors")
 
+    robot = env.scene["robot"]
     data = contact_sensor.data
     if data.found is None or data.current_air_time is None or data.last_air_time is None:
         raise RuntimeError("Foot contact sensor must report found and air-time fields")
@@ -514,6 +520,31 @@ def reward_foot_lift(
         * lift_support_ok.unsqueeze(-1).float()
         * moving.unsqueeze(-1).float()
     )
+    lift_joint_ids = getattr(env, "_rocky_v2_proximal_lift_joint_ids", None)
+    if lift_joint_ids is None:
+        lift_joint_ids, matched_names = robot.find_joints(
+            PROXIMAL_LIFT_JOINT_NAMES, preserve_order=True
+        )
+        if tuple(matched_names) != PROXIMAL_LIFT_JOINT_NAMES:
+            raise RuntimeError(
+                "Rocky V2 proximal lift joints did not resolve in limb order: "
+                f"{matched_names}"
+            )
+        env._rocky_v2_proximal_lift_joint_ids = lift_joint_ids
+    lift_joint_positions = robot.data.joint_pos[:, lift_joint_ids]
+    upward_signs = torch.as_tensor(
+        PROXIMAL_LIFT_UPWARD_SIGNS,
+        device=lift_joint_positions.device,
+        dtype=lift_joint_positions.dtype,
+    ).unsqueeze(0)
+    signed_lift_angles = lift_joint_positions * upward_signs
+    lift_joint_scores = torch.clamp(
+        signed_lift_angles / target_lift_angle, min=0.0, max=1.0
+    )
+    supported_lift_joint_score = (
+        (lift_joint_scores * supported_swing_mask).sum(dim=-1)
+        / supported_swing_mask.sum(dim=-1).clamp_min(1.0)
+    )
     supported_foot_lift = clearance_score * supported_swing_mask
     clearance_deficit = torch.clamp(
         (min_clearance - relative_clearance) / min_clearance,
@@ -557,6 +588,9 @@ def reward_foot_lift(
 
     lifted_swing = valid_swing & (relative_clearance >= min_clearance)
     env.extras["log"]["Metrics/foot_clearance_mean"] = relative_clearance.mean()
+    env.extras["log"]["Metrics/proximal_lift_joint_score"] = (
+        supported_lift_joint_score.mean()
+    )
     supported_swing_count = supported_swing_mask.sum().clamp_min(1.0)
     env.extras["log"]["Metrics/foot_under_min_fraction"] = (
         ((relative_clearance < min_clearance).float() * supported_swing_mask).sum()
@@ -584,8 +618,12 @@ def reward_foot_lift(
         env.extras["log"][f"Metrics/foot_swing_fraction_{foot_name}"] = (
             swing_mask.mean()
         )
+        env.extras["log"][f"Metrics/proximal_lift_angle_{foot_name}"] = (
+            signed_lift_angles[:, foot_index] * supported_swing_mask[:, foot_index]
+        ).sum() / supported_swing_mask[:, foot_index].sum().clamp_min(1.0)
     return (
         supported_lift
+        + lift_joint_bonus * supported_lift_joint_score
         + 0.75 * supported_landing_count
         - 1.50 * overlong_swing_count
         - 0.50 * low_clearance_penalty
@@ -854,12 +892,12 @@ def rocky_v2_velocity_env_cfg(play: bool = False):
         ),
         "foot_cycle_balance": RewardTermCfg(
             func=reward_foot_cycle_balance,
-            weight=-5.0,
+            weight=-6.0,
             params={
-                "max_swing_fraction": 0.34,
-                "min_swing_fraction": 0.12,
+                "max_swing_fraction": 0.42,
+                "min_swing_fraction": 0.16,
                 "history_decay": 0.995,
-                "penalty_scale": 3.0,
+                "penalty_scale": 3.5,
             },
         ),
         "simultaneous_swing": RewardTermCfg(
@@ -869,13 +907,15 @@ def rocky_v2_velocity_env_cfg(play: bool = False):
         ),
         "foot_lift": RewardTermCfg(
             func=reward_foot_lift,
-            weight=2.5,
+            weight=3.0,
             params={
                 "min_air_time": 0.05,
                 "max_air_time": 0.6,
                 "min_clearance": 0.05,
                 "target_clearance": 0.07,
                 "min_support": 3,
+                "target_lift_angle": 0.45,
+                "lift_joint_bonus": 0.5,
                 "command_name": "twist",
                 "command_threshold": 0.02,
             },

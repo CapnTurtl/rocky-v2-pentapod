@@ -42,6 +42,12 @@ INTERLIMB_BODY_EXPR = r"^(Shoulder[1-5]|Limb[1-5]|Wrist[23]|Worm[23])$"
 FOOT_BODY_NAMES = ("Claw1", "Gripper2", "Gripper3", "Claw4", "Claw5")
 FOOT_BODY_GROUPS = ((0,), (1, 2, 3), (4, 5, 6), (7,), (8,))
 PROXIMAL_LIFT_JOINT_NAMES = tuple(f"joint_{index}" for index in range(5, 10))
+# The distal pivot of each upper limb is the anatomical elbow/knee anchor.
+# For the two gripper limbs this is the wrist body at the joint before the worm.
+KNEE_ANCHOR_BODY_NAMES = ("Claw1", "Wrist2", "Wrist3", "Claw4", "Claw5")
+DISTAL_FOLD_JOINT_NAMES = (
+    "joint_10", "joint_22", "joint_21", "joint_11", "joint_12"
+)
 # At the home pose, positive rotation raises limbs 1–3; negative raises 4–5.
 PROXIMAL_LIFT_UPWARD_SIGNS = (1.0, 1.0, 1.0, -1.0, -1.0)
 FOOT_TIP_TOLERANCE = 0.04
@@ -193,15 +199,17 @@ def reward_interlimb_contact(env):
 
 def reward_knee_outward_pose(
     env,
-    target_radius_per_leg: tuple[float, float, float, float, float] = (0.160, 0.158, 0.165, 0.185, 0.185),
+    target_radius_per_leg: tuple[float, float, float, float, float] = (
+        0.220, 0.160, 0.170, 0.240, 0.240
+    ),
     radial_tolerance: float = 0.025,
     tangential_tolerance: float = 0.020,
     tangential_weight: float = 1.5,
 ):
     """Penalize knee anchors tucked inside or far off each leg's outward ray.
 
-    Knee positions are measured relative to Base_Link in its local frame. Each
-    leg's ray follows its shoulder's radial bearing, so the five soft target
+    The distal pivot positions are measured relative to Base_Link in its local
+    frame. Each leg's ray follows its shoulder's radial bearing, so the target
     regions rotate with the robot and leave room for the walking cycle. The
     Knee errors are summed across all five legs, with extra weight on the
     worst knee so a single inward fold cannot disappear in the average. The
@@ -212,14 +220,18 @@ def reward_knee_outward_pose(
     body_ids = getattr(env, "_rocky_v2_knee_outward_body_ids", None)
     if body_ids is None:
         name_to_id = {name: i for i, name in enumerate(robot.body_names)}
-        required = ("Base_Link", *(f"Shoulder{i}" for i in range(1, 6)), *(f"Limb{i}" for i in range(1, 6)))
+        required = (
+            "Base_Link",
+            *(f"Shoulder{i}" for i in range(1, 6)),
+            *KNEE_ANCHOR_BODY_NAMES,
+        )
         missing = [name for name in required if name not in name_to_id]
         if missing:
             raise RuntimeError(f"Missing Rocky knee-pose bodies: {missing}")
         body_ids = (
             name_to_id["Base_Link"],
             tuple(name_to_id[f"Shoulder{i}"] for i in range(1, 6)),
-            tuple(name_to_id[f"Limb{i}"] for i in range(1, 6)),
+            tuple(name_to_id[name] for name in KNEE_ANCHOR_BODY_NAMES),
         )
         env._rocky_v2_knee_outward_body_ids = body_ids
 
@@ -291,6 +303,42 @@ def reward_knee_outward_pose(
             per_knee_cost[:, leg_index].mean()
         )
     return per_knee_cost.sum(dim=-1) + 0.5 * per_knee_cost.max(dim=-1).values
+
+
+def reward_distal_joint_fold(env, fold_start: float = 0.55):
+    """Discourage the foot/wrist joint folding back under the chassis.
+
+    The hinge remains free to make modest claw-angle corrections. Cost starts
+    only past about 32 degrees and rises smoothly toward the 90-degree stop.
+    """
+    robot = env.scene["robot"]
+    joint_ids = getattr(env, "_rocky_v2_distal_fold_joint_ids", None)
+    if joint_ids is None:
+        joint_ids, matched_names = robot.find_joints(
+            DISTAL_FOLD_JOINT_NAMES, preserve_order=True
+        )
+        if tuple(matched_names) != DISTAL_FOLD_JOINT_NAMES:
+            raise RuntimeError(
+                "Rocky V2 distal joints did not resolve in limb order: "
+                f"{matched_names}"
+            )
+        env._rocky_v2_distal_fold_joint_ids = joint_ids
+
+    angles = torch.abs(robot.data.joint_pos[:, joint_ids])
+    max_angle = 1.5707963267948966
+    normalized_fold = torch.clamp(
+        (angles - fold_start) / (max_angle - fold_start), min=0.0, max=1.0
+    )
+    per_foot_cost = normalized_fold.square()
+    env.extras["log"]["Metrics/distal_joint_fold_cost"] = per_foot_cost.mean()
+    for foot_index, foot_name in enumerate(FOOT_BODY_NAMES):
+        env.extras["log"][f"Metrics/distal_joint_angle_{foot_name}"] = (
+            angles[:, foot_index].mean()
+        )
+        env.extras["log"][f"Metrics/distal_joint_fold_{foot_name}"] = (
+            per_foot_cost[:, foot_index].mean()
+        )
+    return per_foot_cost.mean(dim=-1) + 0.5 * per_foot_cost.max(dim=-1).values
 
 
 def reward_worm_ground_contact(env):
@@ -554,7 +602,8 @@ def reward_foot_lift(
     low_clearance_penalty = (
         clearance_deficit.square() * supported_swing_mask * swing_freshness
     ).sum(dim=-1)
-    balance_decay = 0.995
+    # A one-second horizon responds quickly when one leg is underused.
+    balance_decay = 0.98
     balance_history = (
         balance_decay * balance_history
         + (1.0 - balance_decay) * supported_foot_lift
@@ -564,7 +613,7 @@ def reward_foot_lift(
     balance_deficit = torch.clamp(1.0 - balance_history, min=0.0, max=1.0)
     per_foot_balance_bonus = (supported_foot_lift * balance_deficit).sum(dim=-1)
     supported_lift = (
-        lift_reward + 3.0 * per_foot_balance_bonus + 0.5 * balance_score
+        lift_reward + 4.0 * per_foot_balance_bonus + 0.75 * balance_score
     ) * lift_support_ok.float() * moving.float()
     valid_landings = (
         first_contact
@@ -767,7 +816,13 @@ def rocky_v2_velocity_env_cfg(play: bool = False):
         "joint_pos": envs_mdp.JointPositionActionCfg(
             entity_name="robot",
             actuator_names=ROCKY_V2_LEG_JOINTS,
-            scale=0.25,
+            # Keep the base-mounted shoulder sweep conservative for clearance.
+            # Give joints 5–9 enough travel to produce a visible lift during swing.
+            scale={
+                **{f"joint_{index}": 0.25 for index in range(5)},
+                **{name: 0.60 for name in PROXIMAL_LIFT_JOINT_NAMES},
+                **{name: 0.25 for name in DISTAL_FOLD_JOINT_NAMES},
+            },
             use_default_offset=True,
         ),
     }
@@ -907,15 +962,15 @@ def rocky_v2_velocity_env_cfg(play: bool = False):
         ),
         "foot_lift": RewardTermCfg(
             func=reward_foot_lift,
-            weight=3.0,
+            weight=4.0,
             params={
                 "min_air_time": 0.05,
                 "max_air_time": 0.6,
                 "min_clearance": 0.05,
                 "target_clearance": 0.07,
                 "min_support": 3,
-                "target_lift_angle": 0.45,
-                "lift_joint_bonus": 0.5,
+                "target_lift_angle": 0.55,
+                "lift_joint_bonus": 1.0,
                 "command_name": "twist",
                 "command_threshold": 0.02,
             },
@@ -930,13 +985,18 @@ def rocky_v2_velocity_env_cfg(play: bool = False):
         ),
         "knee_outward_pose": RewardTermCfg(
             func=reward_knee_outward_pose,
-            weight=-3.5,
+            weight=-4.0,
             params={
-                "target_radius_per_leg": (0.160, 0.158, 0.165, 0.185, 0.185),
+                "target_radius_per_leg": (0.220, 0.160, 0.170, 0.240, 0.240),
                 "radial_tolerance": 0.020,
                 "tangential_tolerance": 0.015,
                 "tangential_weight": 1.5,
             },
+        ),
+        "distal_joint_fold": RewardTermCfg(
+            func=reward_distal_joint_fold,
+            weight=-1.5,
+            params={"fold_start": 0.55},
         ),
         "worm_ground_contact": RewardTermCfg(
             func=reward_worm_ground_contact,

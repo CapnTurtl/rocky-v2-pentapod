@@ -4,13 +4,17 @@ Rocky is my five-legged robot. I designed the robot and wrote its URDF; this rep
 
 The idea came from Rocky, the pentapod robot in *Project Hail Mary*. I’m exploring whether a gripper can also work as a reliable foot: two limbs have grippers at their ends, while the other three have regular feet. The first goal is a steady walking gait that uses all five limbs and makes useful contact at the feet. If that works, a later stage will explore simple pick-and-place manipulation with the grippers. This is still early-stage simulation work.
 
-## Training progress
+## Videos
 
-[![Rocky V2 across saved policies from iteration 0 to 22,249](media/rocky-v2-training-stages-full.jpg)](media/rocky-v2-training-progress-full.mp4)
+[Watch the 10-second close-up of the final gait](media/rocky-v2-128-robots-final-iteration-28799.mp4). The policy runs in 128 parallel MuJoCo environments; the camera follows one robot closely so its legs are visible in detail.
 
-[Watch the 40-second progress video](media/rocky-v2-training-progress-full.mp4). It replays selected saved checkpoints from iteration 0 through 22,249 in the same MuJoCo scene. Training was resumed and reward settings were tuned between checkpoints, so this shows milestones across the project rather than one uninterrupted run.
+[![Selected MuJoCo checkpoints from iteration 0 through 28,799](media/rocky-v2-progress-iteration-0-to-28799.jpg)](media/rocky-v2-progress-iteration-0-to-28799.mp4)
 
-The current goal is a smooth forward gait with all five legs contributing, modest foot lift, stable body posture, and contact near the claw or foot tips. The policy can move forward in simulation, but the gait is still uneven and needs more work.
+[Watch the 30-second training progression](media/rocky-v2-progress-iteration-0-to-28799.mp4). It shows six saved checkpoints—0, 4,000, 9,000, 14,050, 24,150, and 28,799—for five seconds each in the same scene. Training resumed and the reward settings changed between runs, so this is a sequence of real milestones rather than one uninterrupted run.
+
+Both clips use the actual MuJoCo simulation, 1920×1080 rendering, and 50 fps. Each frame advances one 20 ms simulation step, so playback is at 1× simulation speed. The progression clip follows one robot across the saved checkpoints while the policy runs in 128 parallel environments. The renderer is in `tools/render_rocky_videos.py`.
+
+The current goal is a smooth forward gait with all five legs contributing, modest foot lift, stable body posture, and contact near the claw or foot tips. The final checkpoint moves forward and uses the foot tips, but Claw1 and Gripper3 still barely lift, so the gait remains uneven.
 
 ## What’s in the repo
 

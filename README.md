@@ -1,12 +1,32 @@
 # Rocky V2 Pentapod
 
-Rocky is my five-legged robot. I designed the robot and wrote its URDF; this repo holds the MuJoCo model and reinforcement-learning task I’ve been using to teach it to walk.
+Seeing Rocky use his grippers as feet in *Project Hail Mary* made me wonder how well that would work on a robot. I designed this pentapod and wrote its URDF to find out. Two legs end in three-finger grippers. The other three have rigid feet.
 
-The idea came from Rocky, the pentapod robot in *Project Hail Mary*. I’m exploring whether a gripper can also work as a reliable foot: two limbs have grippers at their ends, while the other three have regular feet. The first goal is a steady walking gait that uses all five limbs and makes useful contact at the feet. If that works, a later stage will explore simple pick-and-place manipulation with the grippers. This is still early-stage simulation work.
+I’m working on getting all five legs to share the load and land on their tips. Once Rocky can do that reliably, I want to try picking up and placing small objects with the same grippers.
 
-## Videos
+## Walking on uneven ground
 
-[Watch the 10-second close-up of the final gait](media/rocky-v2-128-robots-final-iteration-28799.mp4). The policy runs in 128 parallel MuJoCo environments; the camera follows one robot closely so its legs are visible in detail.
+[![Rocky V2 walking on the ramp, staggered ridges and rolling terrain in MuJoCo](media/rocky-v2-terrain-770.jpg)](media/rocky-v2-terrain-770.mp4)
+
+**[Watch the 20-second terrain test](media/rocky-v2-terrain-770.mp4)** · [Download MP4](media/rocky-v2-terrain-770.mp4?raw=true) · 1080p · 50 fps · real time
+
+I ran the same walking policy on five surfaces in MuJoCo. Each shot shows four seconds from a separate run. Checkpoint 770 comes from a newer training run that uses inverse kinematics to guide the gait.
+
+| Time | Surface |
+| --- | --- |
+| 0:00 | Flat ground |
+| 0:04 | 8° ramp |
+| 0:08 | 5 cm mats |
+| 0:12 | 5 cm staggered ridges |
+| 0:16 | Rolling terrain with peaks up to 5 cm |
+
+Rocky drifted sideways the most on the ridges. Over the full 30-second run it moved 80 cm forward and 46 cm sideways. On flat ground it moved 140 cm forward and 23 cm sideways.
+
+The gripper fingers are fixed in this simulation. I still want to see how much play in the worm gears affects foot placement.
+
+## Earlier training runs
+
+[Watch the 10-second close-up at iteration 28,799](media/rocky-v2-128-robots-final-iteration-28799.mp4). The policy runs in 128 parallel MuJoCo environments. The camera follows one robot so you can see the legs in detail.
 
 [![Selected MuJoCo checkpoints from iteration 0 through 28,799](media/rocky-v2-progress-iteration-0-to-28799.jpg)](media/rocky-v2-progress-iteration-0-to-28799.mp4)
 
@@ -14,16 +34,16 @@ The idea came from Rocky, the pentapod robot in *Project Hail Mary*. I’m explo
 
 Both clips use the actual MuJoCo simulation, 1920×1080 rendering, and 50 fps. Each frame advances one 20 ms simulation step, so playback is at 1× simulation speed. The progression clip follows one robot across the saved checkpoints while the policy runs in 128 parallel environments. The renderer is in `tools/render_rocky_videos.py`.
 
-The current goal is a smooth forward gait with all five legs contributing, modest foot lift, stable body posture, and contact near the claw or foot tips. The final checkpoint moves forward and uses the foot tips, but Claw1 and Gripper3 still barely lift, so the gait remains uneven.
+At iteration 28,799, Rocky moved forward on the tips of its feet, but Claw1 and Gripper3 barely lifted.
 
 ## What’s in the repo
 
 - `src/mjlab/asset_zoo/robots/rocky_v2/`: Rocky V2 MJCF, visual meshes, collision meshes, and actuator setup.
 - `src/mjlab/tasks/velocity/config/rocky_v2/`: velocity-tracking environment, rewards, and PPO settings.
 
-## Run the current integration
+## Run the flat-ground task
 
-The task is integrated with mjlab in my fork. To run that version:
+The commands below start training the earlier flat-ground task in my mjlab fork. The terrain video uses a separate checkpoint.
 
 ```bash
 git clone https://github.com/CapnTurtl/mjlab.git

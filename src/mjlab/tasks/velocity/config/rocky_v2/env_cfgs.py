@@ -2,9 +2,11 @@
 
 from dataclasses import replace
 import copy
+import mujoco
 import torch
 
 from mjlab.asset_zoo.robots.rocky_v2.rocky_v2_constants import (
+    ROCKY_V2_BASE_HEIGHT,
     ROCKY_V2_LEG_JOINTS,
     get_rocky_v2_robot_cfg,
 )
@@ -119,7 +121,9 @@ def reward_track_ang_vel_z(env, command_name: str = "twist", std: float = 0.5):
     return torch.exp(-ang_vel_error / (std**2))
 
 
-def reward_base_height(env, target_height: float = 0.333, tolerance: float = 0.05):
+def reward_base_height(
+    env, target_height: float = ROCKY_V2_BASE_HEIGHT, tolerance: float = 0.05
+):
     """Penalize base height error relative to a 5 cm tolerance."""
     base_z = env.scene["robot"].data.root_link_pos_w[:, 2]
     return -torch.square((base_z - target_height) / tolerance)
@@ -209,8 +213,8 @@ def reward_knee_outward_pose(
     """Penalize knee anchors tucked inside or far off each leg's outward ray.
 
     The distal pivot positions are measured relative to Base_Link in its local
-    frame. Each leg's ray follows its shoulder's radial bearing, so the target
-    regions rotate with the robot and leave room for the walking cycle. The
+    frame. Each leg's ray follows its neutral knee bearing. The shoulder mounts
+    are offset, so using their bearings penalized even the level stance. The
     Knee errors are summed across all five legs, with extra weight on the
     worst knee so a single inward fold cannot disappear in the average. The
     Per-leg radial thresholds respect each linkage's reachable range. They
@@ -220,34 +224,37 @@ def reward_knee_outward_pose(
     body_ids = getattr(env, "_rocky_v2_knee_outward_body_ids", None)
     if body_ids is None:
         name_to_id = {name: i for i, name in enumerate(robot.body_names)}
-        required = (
-            "Base_Link",
-            *(f"Shoulder{i}" for i in range(1, 6)),
-            *KNEE_ANCHOR_BODY_NAMES,
-        )
+        required = ("Base_Link", *KNEE_ANCHOR_BODY_NAMES)
         missing = [name for name in required if name not in name_to_id]
         if missing:
             raise RuntimeError(f"Missing Rocky knee-pose bodies: {missing}")
+        # Evaluate the default pose once, independently of the first action.
+        model = env.sim.mj_model
+        home = mujoco.MjData(model)
+        mujoco.mj_resetDataKeyframe(model, home, model.key("init_state").id)
+        mujoco.mj_kinematics(model, home)
+        base = home.body("robot/Base_Link")
+        bearings = []
+        for name in KNEE_ANCHOR_BODY_NAMES:
+            delta = home.body(f"robot/{name}").xpos - base.xpos
+            bearings.append((delta @ base.xmat.reshape(3, 3))[:2].tolist())
+        rays = torch.tensor(
+            bearings, device=env.device, dtype=robot.data.joint_pos.dtype
+        )
         body_ids = (
             name_to_id["Base_Link"],
-            tuple(name_to_id[f"Shoulder{i}"] for i in range(1, 6)),
             tuple(name_to_id[name] for name in KNEE_ANCHOR_BODY_NAMES),
+            torch.nn.functional.normalize(rays, dim=-1).unsqueeze(0),
         )
         env._rocky_v2_knee_outward_body_ids = body_ids
 
-    base_id, shoulder_ids, knee_ids = body_ids
+    base_id, knee_ids, outward = body_ids
     positions_w = robot.data.body_link_pos_w
     base_pos_w = positions_w[:, base_id, :]
-    shoulders_rel_w = positions_w[:, shoulder_ids, :] - base_pos_w.unsqueeze(1)
     knees_rel_w = positions_w[:, knee_ids, :] - base_pos_w.unsqueeze(1)
     base_quat_w = robot.data.root_link_quat_w.unsqueeze(1).expand(-1, 5, -1)
-    shoulders_b = quat_apply_inverse(base_quat_w, shoulders_rel_w)
     knees_b = quat_apply_inverse(base_quat_w, knees_rel_w)
 
-    shoulder_xy = shoulders_b[..., :2]
-    outward = shoulder_xy / torch.linalg.vector_norm(
-        shoulder_xy, dim=-1, keepdim=True
-    ).clamp_min(1.0e-6)
     knee_xy = knees_b[..., :2]
     radial_projection = torch.sum(knee_xy * outward, dim=-1)
     tangent_offset = knee_xy - radial_projection.unsqueeze(-1) * outward
@@ -308,8 +315,7 @@ def reward_knee_outward_pose(
 def reward_distal_joint_fold(env, fold_start: float = 0.55):
     """Discourage the foot/wrist joint folding back under the chassis.
 
-    The hinge remains free to make modest claw-angle corrections. Cost starts
-    only past about 32 degrees and rises smoothly toward the 90-degree stop.
+    Measure corrections from each foot's own vertical stance angle.
     """
     robot = env.scene["robot"]
     joint_ids = getattr(env, "_rocky_v2_distal_fold_joint_ids", None)
@@ -324,7 +330,9 @@ def reward_distal_joint_fold(env, fold_start: float = 0.55):
             )
         env._rocky_v2_distal_fold_joint_ids = joint_ids
 
-    angles = torch.abs(robot.data.joint_pos[:, joint_ids])
+    angles = torch.abs(
+        robot.data.joint_pos[:, joint_ids] - robot.data.default_joint_pos[:, joint_ids]
+    )
     max_angle = 1.5707963267948966
     normalized_fold = torch.clamp(
         (angles - fold_start) / (max_angle - fold_start), min=0.0, max=1.0
@@ -412,23 +420,18 @@ def reward_foot_support(env, min_support: int = 3):
 
 def reward_foot_cycle_balance(
     env,
-    min_swing_fraction: float = 0.20,
-    max_swing_fraction: float = 0.42,
-    history_decay: float = 0.995,
-    penalty_scale: float = 3.0,
+    min_swing_fraction: float = 0.18,
+    max_swing_fraction: float = 0.32,
+    history_decay: float = 0.98,
+    penalty_scale: float = 4.0,
 ):
-    """Encourage every foot to share stance and swing duty."""
+    """Enforce a recent, per-foot swing share across episode resets."""
     _, tip_contact, _ = _foot_tip_contact_signals(env)
     in_contact = _group_foot_values(tip_contact, "any")
     swing = (~in_contact).float()
     history = getattr(env, "_rocky_v2_foot_swing_ema", None)
     if history is None or history.shape != swing.shape:
         history = torch.zeros_like(swing)
-    else:
-        episode_start = env.episode_length_buf <= 1
-        history = torch.where(
-            episode_start.unsqueeze(-1), torch.zeros_like(history), history
-        )
     history = history_decay * history + (1.0 - history_decay) * swing
     env._rocky_v2_foot_swing_ema = history
 
@@ -438,6 +441,7 @@ def reward_foot_cycle_balance(
     env.extras["log"]["Metrics/foot_cycle_balance_cost"] = (
         per_foot_cost.sum(dim=-1).mean()
     )
+    env.extras["log"]["Metrics/foot_swing_min"] = history.min(dim=-1).values.mean()
     for foot_index, foot_name in enumerate(FOOT_BODY_NAMES):
         env.extras["log"][f"Metrics/foot_swing_ema_{foot_name}"] = (
             history[:, foot_index].mean()
@@ -466,13 +470,18 @@ def reward_foot_lift(
     env,
     min_air_time: float = 0.05,
     max_air_time: float = 0.6,
-    min_clearance: float = 0.005,
-    target_clearance: float = 0.08,
+    min_clearance: float = 0.05,
+    target_clearance: float = 0.06,
     min_support: int = 3,
     command_name: str = "twist",
     command_threshold: float = 0.02,
-    target_lift_angle: float = 0.45,
-    lift_joint_bonus: float = 0.5,
+    target_lift_angle: float = 0.55,
+    lift_joint_bonus: float = 2.0,
+    min_lift_share: float = 0.18,
+    lift_balance_penalty_scale: float = 0.75,
+    wrong_direction_penalty_scale: float = 0.5,
+    stance_prelift_bonus_scale: float = 1.5,
+    stance_wrong_direction_penalty_scale: float = 1.0,
 ):
     """Reward foot clearance and upward proximal-joint motion during supported swings."""
     contact_sensor = env.scene.sensors.get("feet_ground_contact")
@@ -555,13 +564,6 @@ def reward_foot_lift(
     balance_history = getattr(env, "_rocky_v2_foot_lift_ema", None)
     if balance_history is None or balance_history.shape != foot_heights.shape:
         balance_history = torch.zeros_like(foot_heights)
-    else:
-        episode_start = env.episode_length_buf <= 1
-        balance_history = torch.where(
-            episode_start.unsqueeze(-1),
-            torch.zeros_like(balance_history),
-            balance_history,
-        )
 
     supported_swing_mask = (
         valid_swing.float()
@@ -579,7 +581,11 @@ def reward_foot_lift(
                 f"{matched_names}"
             )
         env._rocky_v2_proximal_lift_joint_ids = lift_joint_ids
-    lift_joint_positions = robot.data.joint_pos[:, lift_joint_ids]
+    # Measure lift from the same neutral pose used by the actor and actuators.
+    lift_joint_positions = (
+        robot.data.joint_pos[:, lift_joint_ids]
+        - robot.data.default_joint_pos[:, lift_joint_ids]
+    )
     upward_signs = torch.as_tensor(
         PROXIMAL_LIFT_UPWARD_SIGNS,
         device=lift_joint_positions.device,
@@ -589,8 +595,15 @@ def reward_foot_lift(
     lift_joint_scores = torch.clamp(
         signed_lift_angles / target_lift_angle, min=0.0, max=1.0
     )
+    wrong_direction_scores = torch.clamp(
+        -signed_lift_angles / target_lift_angle, min=0.0, max=1.0
+    )
     supported_lift_joint_score = (
         (lift_joint_scores * supported_swing_mask).sum(dim=-1)
+        / supported_swing_mask.sum(dim=-1).clamp_min(1.0)
+    )
+    supported_wrong_direction_score = (
+        (wrong_direction_scores * supported_swing_mask).sum(dim=-1)
         / supported_swing_mask.sum(dim=-1).clamp_min(1.0)
     )
     supported_foot_lift = clearance_score * supported_swing_mask
@@ -612,6 +625,31 @@ def reward_foot_lift(
     balance_score = balance_history.min(dim=-1).values
     balance_deficit = torch.clamp(1.0 - balance_history, min=0.0, max=1.0)
     per_foot_balance_bonus = (supported_foot_lift * balance_deficit).sum(dim=-1)
+    lift_share_deficit = (
+        torch.clamp(min_lift_share - balance_history, min=0.0)
+        / max(min_lift_share, 1.0e-6)
+    )
+    lift_share_penalty = (
+        lift_share_deficit.mean(dim=-1)
+        * lift_support_ok.float()
+        * moving.float()
+    )
+    # A foot that never enters swing gets no swing-only lift gradient. Give
+    # underused feet a stance-phase pre-lift cue on their proximal shoulder
+    # joint, so the policy can learn to unload and begin a real swing.
+    stance_prelift_mask = (
+        in_contact.float()
+        * lift_support_ok.unsqueeze(-1).float()
+        * moving.unsqueeze(-1).float()
+    )
+    underused_stance_lift_bonus = (
+        lift_joint_scores * lift_share_deficit * stance_prelift_mask
+    ).sum(dim=-1)
+    underused_stance_wrong_direction = (
+        wrong_direction_scores.square()
+        * lift_share_deficit
+        * stance_prelift_mask
+    ).sum(dim=-1)
     supported_lift = (
         lift_reward + 4.0 * per_foot_balance_bonus + 0.75 * balance_score
     ) * lift_support_ok.float() * moving.float()
@@ -640,6 +678,9 @@ def reward_foot_lift(
     env.extras["log"]["Metrics/proximal_lift_joint_score"] = (
         supported_lift_joint_score.mean()
     )
+    env.extras["log"]["Metrics/proximal_wrong_direction_score"] = (
+        supported_wrong_direction_score.mean()
+    )
     supported_swing_count = supported_swing_mask.sum().clamp_min(1.0)
     env.extras["log"]["Metrics/foot_under_min_fraction"] = (
         ((relative_clearance < min_clearance).float() * supported_swing_mask).sum()
@@ -647,6 +688,12 @@ def reward_foot_lift(
     )
     env.extras["log"]["Metrics/max_foot_clearance"] = relative_clearance.max()
     env.extras["log"]["Metrics/foot_lift_balance_min"] = balance_score.mean()
+    env.extras["log"]["Metrics/underused_stance_prelift_bonus"] = (
+        underused_stance_lift_bonus.mean()
+    )
+    env.extras["log"]["Metrics/underused_stance_wrong_direction"] = (
+        underused_stance_wrong_direction.mean()
+    )
     env.extras["log"]["Metrics/overlong_swing_count"] = overlong_swing_count.mean()
     env.extras["log"]["Metrics/support_ok_fraction"] = support_ok.float().mean()
     env.extras["log"]["Metrics/supported_swing_fraction"] = (
@@ -664,6 +711,9 @@ def reward_foot_lift(
         env.extras["log"][f"Metrics/foot_lift_ema_{foot_name}"] = (
             balance_history[:, foot_index].mean()
         )
+        env.extras["log"][f"Metrics/foot_lift_share_deficit_{foot_name}"] = (
+            lift_share_deficit[:, foot_index].mean()
+        )
         env.extras["log"][f"Metrics/foot_swing_fraction_{foot_name}"] = (
             swing_mask.mean()
         )
@@ -674,10 +724,22 @@ def reward_foot_lift(
         supported_lift
         + lift_joint_bonus * supported_lift_joint_score
         + 0.75 * supported_landing_count
+        - lift_balance_penalty_scale * lift_share_penalty
+        - wrong_direction_penalty_scale * supported_wrong_direction_score
+        + stance_prelift_bonus_scale * underused_stance_lift_bonus
+        - stance_wrong_direction_penalty_scale * underused_stance_wrong_direction
         - 1.50 * overlong_swing_count
         - 0.50 * low_clearance_penalty
-        - 0.25 * high_clearance_penalty
+        - 0.75 * high_clearance_penalty
     )
+
+
+def _configure_rocky_floor(spec):
+    """Use the standalone floor's collision bits on the sensed scene plane."""
+    terrain = spec.geom("terrain")
+    terrain.contype = 128
+    terrain.conaffinity = 95  # All five leg bits and Base_Link.
+    terrain.friction[:] = (1.0, 0.005, 0.0001)
 
 
 def rocky_v2_velocity_env_cfg(play: bool = False):
@@ -834,6 +896,7 @@ def rocky_v2_velocity_env_cfg(play: bool = False):
     cfg.scene.terrain = TerrainEntityCfg(
         terrain_type="plane",
     )
+    cfg.scene.spec_fn = _configure_rocky_floor
 
     cfg.curriculum = {}
 
@@ -890,12 +953,12 @@ def rocky_v2_velocity_env_cfg(play: bool = False):
     cfg.rewards = {
         "track_linear_velocity": RewardTermCfg(
             func=reward_track_lin_vel_xy,
-            weight=12.0,
+            weight=10.0,
             params={"command_name": "twist", "std": 0.15},
         ),
         "forward_progress": RewardTermCfg(
             func=reward_forward_progress,
-            weight=6.0,
+            weight=8.0,
             params={"command_name": "twist", "command_threshold": 0.03, "max_speed": 0.18},
         ),
         "track_angular_velocity": RewardTermCfg(
@@ -909,12 +972,12 @@ def rocky_v2_velocity_env_cfg(play: bool = False):
         ),
         "tilt_excess": RewardTermCfg(
             func=reward_tilt_excess,
-            weight=-5.0,
+            weight=-8.0,
         ),
         "base_height": RewardTermCfg(
             func=reward_base_height,
             weight=1.5,
-            params={"target_height": 0.333, "tolerance": 0.05},
+            params={"target_height": ROCKY_V2_BASE_HEIGHT, "tolerance": 0.05},
         ),
         "ang_vel_xy_l2": RewardTermCfg(
             func=reward_ang_vel_xy_l2,
@@ -947,12 +1010,12 @@ def rocky_v2_velocity_env_cfg(play: bool = False):
         ),
         "foot_cycle_balance": RewardTermCfg(
             func=reward_foot_cycle_balance,
-            weight=-6.0,
+            weight=-10.0,
             params={
-                "max_swing_fraction": 0.42,
-                "min_swing_fraction": 0.16,
-                "history_decay": 0.995,
-                "penalty_scale": 3.5,
+                "max_swing_fraction": 0.32,
+                "min_swing_fraction": 0.18,
+                "history_decay": 0.98,
+                "penalty_scale": 4.0,
             },
         ),
         "simultaneous_swing": RewardTermCfg(
@@ -967,10 +1030,15 @@ def rocky_v2_velocity_env_cfg(play: bool = False):
                 "min_air_time": 0.05,
                 "max_air_time": 0.6,
                 "min_clearance": 0.05,
-                "target_clearance": 0.07,
+                "target_clearance": 0.06,
                 "min_support": 3,
                 "target_lift_angle": 0.55,
-                "lift_joint_bonus": 1.0,
+                "lift_joint_bonus": 2.0,
+                "min_lift_share": 0.18,
+                "lift_balance_penalty_scale": 0.75,
+                "wrong_direction_penalty_scale": 0.5,
+                "stance_prelift_bonus_scale": 1.5,
+                "stance_wrong_direction_penalty_scale": 1.0,
                 "command_name": "twist",
                 "command_threshold": 0.02,
             },
@@ -985,7 +1053,7 @@ def rocky_v2_velocity_env_cfg(play: bool = False):
         ),
         "knee_outward_pose": RewardTermCfg(
             func=reward_knee_outward_pose,
-            weight=-4.0,
+            weight=-10.0,
             params={
                 "target_radius_per_leg": (0.220, 0.160, 0.170, 0.240, 0.240),
                 "radial_tolerance": 0.020,
@@ -995,8 +1063,8 @@ def rocky_v2_velocity_env_cfg(play: bool = False):
         ),
         "distal_joint_fold": RewardTermCfg(
             func=reward_distal_joint_fold,
-            weight=-1.5,
-            params={"fold_start": 0.55},
+            weight=-4.0,
+            params={"fold_start": 0.45},
         ),
         "worm_ground_contact": RewardTermCfg(
             func=reward_worm_ground_contact,
@@ -1057,4 +1125,3 @@ def rocky_v2_velocity_env_cfg(play: bool = False):
         cfg.commands["twist"].ranges.ang_vel_z = (0.0, 0.0)
 
     return cfg
-

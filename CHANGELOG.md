@@ -1,0 +1,33 @@
+# Rocky V2 changes
+
+## Checkpoint 770 and terrain tests
+
+### Getting the feet level
+
+The two grippers and three rigid feet have different lengths. I set the [starting angles](src/mjlab/asset_zoo/robots/rocky_v2/rocky_v2_constants.py) for each leg separately and lowered the starting height from 333 to 290 mm. This lets the tips reach the floor together without changing the CAD. The standalone model keeps its floor. In mjlab I remove that plane so the terrain sensor and the feet use the same surface.
+
+### Teaching a stride
+
+One leg was doing most of the reaching while others tucked under the chassis. I used [inverse kinematics](tools/rocky_reference_wave.py) to make a two-second reference stride in leg order 1, 3, 5, 2, 4. The target lift is 70 mm. The actual height depends on contact and servo response.
+
+The [imitation task](src/mjlab/tasks/velocity/config/rocky_v2/imitation.py) adds 21 timing inputs to the original 57 observations. I fitted the earlier actor to the demonstration, restarted the iteration counter, then fine-tuned it with PPO. The actor chooses all 15 joint targets during playback. The IK solver only makes the training example.
+
+### Reward changes
+
+These are the [configured weights](src/mjlab/tasks/velocity/config/rocky_v2/env_cfgs.py) compared with the previous published setup. Each term has its own scale.
+
+| Term | Before | Now | Why |
+| --- | ---: | ---: | --- |
+| Velocity tracking | 12 | 10 | Allow slower steps during weight transfer |
+| Forward progress | 6 | 8 | Favor sustained travel |
+| Excess tilt | −5 | −8 | Reduce large body rolls |
+| Foot cycle imbalance | −6 | −10 | Discourage leaving one leg planted |
+| Knee position outside the preferred stance | −4 | −10 | Keep knees from folding toward the chassis |
+| Distal joint folding | −1.5 | −4 | Discourage using the elbow alone to lift the foot |
+| Wave imitation | — | 18 | Match both target angles and measured poses during imitation training |
+
+### Testing beyond flat ground
+
+I tested the same flat-ground policy on five [courses](src/mjlab/tasks/velocity/config/rocky_v2/terrain.py) to see where the gait breaks down. Terrain training uses height above the local surface so climbing a ramp does not count as standing too tall.
+
+In the [30-second tests](results/terrain50_770.json), the ridges produced the most sideways drift (46 cm) and the largest peak tilt (13.9°). These are single simulated trials. The gripper fingers are still rigid and worm gear backlash remains untested.

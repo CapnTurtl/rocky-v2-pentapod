@@ -41,17 +41,39 @@ At iteration 28,799, Rocky moved forward on the tips of its feet, but Claw1 and 
 - `src/mjlab/asset_zoo/robots/rocky_v2/`: Rocky V2 MJCF, visual meshes, collision meshes, and actuator setup.
 - `src/mjlab/tasks/velocity/config/rocky_v2/`: velocity-tracking environment, rewards, and PPO settings.
 
-## Run the flat-ground task
+## Run checkpoint 770
 
-The commands below start training the earlier flat-ground task in my mjlab fork. The terrain video uses a separate checkpoint.
+See the [changelog](CHANGELOG.md) for the gait changes, reward weights and reasons behind them. The [five recorded test results](results/terrain50_770.json) include tilt, foot use and displacement.
+
+This repo contains the Rocky files that go into mjlab. Start in the root of this repo with Git and uv installed. These commands use a new sibling directory for a clean copy of the mjlab revision I tested.
 
 ```bash
-git clone https://github.com/CapnTurtl/mjlab.git
-cd mjlab
-git switch rocky-v2-project
-uv run list-envs
-uv run train Mjlab-Velocity-Flat-Rocky-V2
+git clone https://github.com/mujocolab/mjlab.git ../mjlab-rocky
+git -C ../mjlab-rocky checkout 8ee51fbcf806a7419189f706d9e394cbeb7790fa
+uv run --no-project python -c "import shutil; shutil.copytree('src', '../mjlab-rocky/src', dirs_exist_ok=True)"
+uv run --project ../mjlab-rocky python tools/view_rocky_terrain.py policies/rocky-770.pt
 ```
+
+Press **1–5** for flat ground, mats, ramp, ridges and waves. **R** resets the run and **Space** pauses it.
+
+To run the same 30-second tests without the viewer, use the command below. It writes trajectories and a JSON summary to `rocky_results/`. Omit `--challenge` for the gentler course.
+
+```bash
+uv run --project ../mjlab-rocky python tools/evaluate_rocky_terrain.py policies/rocky-770.pt --challenge
+```
+
+## Training
+
+[Generate the IK demonstration](tools/rocky_reference_wave.py) with the command below. This writes a fresh recording to `rocky_results/` and leaves the bundled training reference alone.
+
+```bash
+uv run --project ../mjlab-rocky python tools/rocky_reference_wave.py
+uv run --project ../mjlab-rocky train Mjlab-Velocity-Flat-Rocky-V2-Imitation
+```
+
+The train command starts from scratch. I started the 770 run by [fitting a previous policy to the demonstration](tools/fit_rocky_wave.py) before fine-tuning with PPO. The fitting script takes a full 57-input Rocky checkpoint and a run name, then writes a seed under `tools/logs/rocky_v2_imitation/`. The published 770 file contains the actor and observation normalization for playback. Resuming PPO also requires the critic and optimizer state.
+
+The two terrain training tasks are `Mjlab-Velocity-Terrain-Rocky-V2-Imitation` and `Mjlab-Velocity-Terrain50mm-Rocky-V2-Imitation`. The original `Mjlab-Velocity-Flat-Rocky-V2` task is still available.
 
 ## Current state
 

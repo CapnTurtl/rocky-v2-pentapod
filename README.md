@@ -22,7 +22,7 @@ Detailed implementation changes are in the [changelog](CHANGELOG.md). Test measu
 
 [![Ten Rocky V2 robots on five terrains at checkpoint 3029](media/rocky-v2-terrain-3029.jpg)](media/rocky-v2-terrain-3029.mp4)
 
-**[Watch checkpoint 3029 on all five terrains](media/rocky-v2-terrain-3029.mp4)** · [Download MP4](media/rocky-v2-terrain-3029.mp4?raw=true) · 10 seconds · 1080p · 50 fps · 1× simulation speed
+**[Checkpoint 3029 video file (download to watch)](media/rocky-v2-terrain-3029.mp4)** · [Download MP4](media/rocky-v2-terrain-3029.mp4?raw=true) · 10 seconds · 1080p · 50 fps · 1× simulation speed
 
 Five views play simultaneously, with two independently simulated robots per terrain: flat ground, 5 cm mats, an 8° ramp, 5 cm ridges and waves. All ten use the saved checkpoint **3029**. The views are combined for readability; these are separate physics rollouts, not ten interacting robots in a shared scene.
 

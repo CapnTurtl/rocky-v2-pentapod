@@ -1,5 +1,15 @@
 # Rocky V2 changes
 
+## Repeating terrain and gripper prototypes
+
+- Continued the full checkpoint 770 for three hours, finishing at 3029. Saved both playback and resumable training files.
+- Added repeating terrain tiles and coordinate recentering so the course does not run out. Joint state, velocity and stride phase continue through each wrap. Mats and ridges are 50 mm tall; ramps are 8 degrees; waves vary in height.
+- Added lateral-drift penalty weight -0.5 to discourage sideways motion. Existing imitation and walking rewards remain.
+- Saved checkpoints atomically every 25 iterations and at the deadline. Progress-file contention on Windows no longer aborts training.
+- Corrected finger hinge axes from mesh geometry. Added coupled 0–60 degree opening and approximate 5 mm fingertip play. This is not a calibrated worm transmission.
+- Added a scripted supported grasp/lift/place test and a whole-robot 17-action walk/grip environment. No manipulation policy has been trained. The earlier five-second walk/grip compatibility check used checkpoint 770.
+
+
 ## Checkpoint 770 and terrain tests
 
 ### Getting the feet level

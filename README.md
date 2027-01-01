@@ -57,6 +57,30 @@ That is the run behind checkpoint **770**. Its counter restarted after the trans
 
 The resulting gait is much more coordinated in the videos, and the same policy can make progress on the five test surfaces above. There is still sideways drift, especially on the ridges, and the physical robot has yet to be tested. The [changelog](CHANGELOG.md) and [reward configuration](src/mjlab/tasks/velocity/config/rocky_v2/env_cfgs.py) contain the implementation details.
 
+## Latest terrain run and gripper experiments
+
+The three-hour terrain run finished at **checkpoint 3029**, continuing from the full checkpoint 770. It used 128 simulated robots across flat ground, mats, ramps, ridges and waves. The courses repeat as the robot moves, so it can keep walking without reaching the end. Training episodes still last 90 seconds. A small sideways-drift penalty was added to the existing walking rewards.
+
+The [playback checkpoint](policies/rocky-terrain-3029.pt) and [full training checkpoint](policies/rocky-terrain-3029-full.pt) are saved. The full version includes the training state needed to resume. The earlier videos below still show checkpoint 770, not 3029.
+
+After installing the mjlab overlay as described below, open the latest policy with:
+
+```bash
+uv run --project ../mjlab-rocky python tools/view_endless.py policies/rocky-terrain-3029.pt
+```
+
+Press 1–5 to switch terrain, R to restart and Space to pause.
+
+I also started a separate gripper experiment. The fingers open up to 60 degrees with corrected axle positions and approximately 5 mm of fingertip play. A scripted test uses the actual gripper geometry to grip, lift and place a 50 g sphere. This is a supported bench test, not a trained manipulation policy. The worm ratio and physical actuator behaviour still need calibration.
+
+![Supported gripper lifting the test sphere](media/bench_lift.png)
+
+```bash
+uv run --project ../mjlab-rocky python tools/manipulation/view_pick_place.py
+```
+
+The [manipulation notes](tools/manipulation/README.md) explain the supported test and the separate 17-action walking/gripping prototype. The terrain policy still walks with rigid, closed grippers.
+
 ## Earlier training runs
 
 [Watch the 10-second close-up at iteration 28,799](media/rocky-v2-128-robots-final-iteration-28799.mp4). The policy runs in 128 parallel MuJoCo environments. The camera follows one robot so you can see the legs in detail.

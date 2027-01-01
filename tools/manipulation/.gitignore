@@ -1,0 +1,6 @@
+__pycache__/
+bench_*.png
+bench_test.json
+gripper_pose_*.npy
+gripper_preview.mjb
+MUJOCO_LOG.TXT

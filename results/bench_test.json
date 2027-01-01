@@ -1,0 +1,133 @@
+{
+  "success": true,
+  "stages": [
+    {
+      "stage": "above",
+      "object": [
+        0.010633346519631106,
+        0.0002718612675446791,
+        0.07463281815753968
+      ],
+      "contacts": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grasp_frames": 0,
+      "lifted": false,
+      "success": false
+    },
+    {
+      "stage": "lower",
+      "object": [
+        0.010633346489629944,
+        0.0002718612675446791,
+        0.07463281815753968
+      ],
+      "contacts": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grasp_frames": 0,
+      "lifted": false,
+      "success": false
+    },
+    {
+      "stage": "grip",
+      "object": [
+        0.009371856646427196,
+        0.0005957450850746405,
+        0.07444917421072068
+      ],
+      "contacts": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grasp_frames": 110,
+      "lifted": false,
+      "success": false
+    },
+    {
+      "stage": "lift",
+      "object": [
+        0.010022129574225238,
+        0.0005740906268982596,
+        0.16607011642842653
+      ],
+      "contacts": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grasp_frames": 120,
+      "lifted": true,
+      "success": false
+    },
+    {
+      "stage": "transfer",
+      "object": [
+        0.13937250663988257,
+        0.0602920018972188,
+        0.1636767340022929
+      ],
+      "contacts": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grasp_frames": 140,
+      "lifted": true,
+      "success": false
+    },
+    {
+      "stage": "lower_target",
+      "object": [
+        0.13937440298791628,
+        0.06028831087508271,
+        0.0731116846344524
+      ],
+      "contacts": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grasp_frames": 120,
+      "lifted": true,
+      "success": false
+    },
+    {
+      "stage": "release",
+      "object": [
+        0.1371159654738864,
+        0.06190167692856092,
+        0.07463281815753992
+      ],
+      "contacts": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grasp_frames": 0,
+      "lifted": true,
+      "success": true
+    },
+    {
+      "stage": "withdraw",
+      "object": [
+        0.1352308687571043,
+        0.06324850794718026,
+        0.07463281815753992
+      ],
+      "contacts": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grasp_frames": 0,
+      "lifted": true,
+      "success": true
+    }
+  ]
+}

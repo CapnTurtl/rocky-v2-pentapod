@@ -24,6 +24,39 @@ Rocky drifted sideways the most on the ridges. Over the full 30-second run it mo
 
 The gripper fingers are fixed in this simulation. I still want to see how much play in the worm gears affects foot placement.
 
+## How the walking policy developed
+
+### Learning through trial and error
+
+I started with reinforcement learning (RL) in MuJoCo. The policy receives joint angles, body motion and a movement command, then chooses targets for the 15 leg joints. Each attempt earns a score. Training adjusts the neural network to make actions that lead to higher scores more likely.
+
+The first goal was forward movement. Rocky learned to move, but one limb often did most of the reaching while others stayed planted or folded inward. That made the reward design a big part of the project. I added and tuned terms for lifting feet, sharing the stepping between legs, keeping the knees outside the chassis and limiting excessive tilt.
+
+### What the weights mean
+
+A reward weight multiplies one part of the score. Increasing it makes that term count more during training. These are settings I choose, while the neural network's own weights are learned from experience. The numbers below show some of the changes from the earlier published setup to the current configuration.
+
+| What I wanted | Earlier weight | Current weight | Reason for the change |
+| --- | ---: | ---: | --- |
+| Match the requested walking speed | 12 | 10 | Give the policy more room to improve its stance |
+| Make forward progress | 6 | 8 | Keep rewarding useful travel |
+| Avoid excessive body tilt | −5 | −8 | Discourage large rolls during a step |
+| Share stepping between all five legs | −6 | −10 | Discourage leaving some legs planted |
+| Keep knees near the intended outward stance | −4 | −10 | Reduce bunching under the chassis |
+| Avoid excessive bending at the end of a leg | −1.5 | −4 | Encourage the upper limb to contribute to lifting |
+
+Other terms reward foot lift and supporting contact, and penalize abrupt commands, limb collisions and worm gear contact with the floor. These numbers are multipliers, so their sizes alone do not tell the whole story. Each term measures something different and has its own range. A penalty also expresses a preference, rather than guaranteeing that a movement will never happen.
+
+### The improvement with IK and the earlier policy
+
+Reward tuning helped, but the earlier runs still produced uneven stepping. The biggest improvement came from using inverse kinematics (IK) to build an example stride. IK calculates joint angles that put the feet along a chosen path. I used it to make a two-second cycle in which the legs take turns lifting, accounting for the different lengths of the grippers and rigid feet.
+
+I then used the previous RL checkpoint as the starting point, fitted its actor to that demonstration, and continued training with PPO. A new imitation reward, weighted at **18**, encourages agreement with the demonstrated joint poses and commands alongside the walking rewards. Timing inputs tell the policy where it is in the stride.
+
+That is the run behind checkpoint **770**. Its counter restarted after the transfer, so 770 does not include all the earlier training. During playback, the learned policy chooses the joint targets directly. The IK demonstration provided the training example.
+
+The resulting gait is much more coordinated in the videos, and the same policy can make progress on the five test surfaces above. There is still sideways drift, especially on the ridges, and the physical robot has yet to be tested. The [changelog](CHANGELOG.md) and [reward configuration](src/mjlab/tasks/velocity/config/rocky_v2/env_cfgs.py) contain the implementation details.
+
 ## Earlier training runs
 
 [Watch the 10-second close-up at iteration 28,799](media/rocky-v2-128-robots-final-iteration-28799.mp4). The policy runs in 128 parallel MuJoCo environments. The camera follows one robot so you can see the legs in detail.

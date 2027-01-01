@@ -22,11 +22,11 @@ The observation contains the original 78-element locomotion input and a separate
 
 A five-second smoke test with the frozen checkpoint 770 actor, closed grippers and the corrected backlash joints moved the body about 18 cm forward. The robot finished upright. Grasping was not attempted during that test.
 
-This is a native MuJoCo prototype with reset/step methods. It has not yet been registered as a batched mjlab training task. Its simple manipulation rewards will need tuning. No manipulation training is running.
+This is a native MuJoCo prototype with reset/step methods. It has not yet been registered as a batched mjlab training task. Its simple manipulation rewards will need tuning. An experimental residual has been started; see below.
 
 ## Current direction
 
-Use IK and a state machine for simple pick-and-place first. Train no new grasp policy at this stage. The next work is placement accuracy, different object poses and recovery, followed by camera-based object estimates and integration with walking. Multi-limb manipulation may later benefit from RL.
+Use IK and a state machine for simple pick-and-place first. The baseline does not train a grasp policy; the experimental residual run is described below. The next work is placement accuracy, different object poses and recovery, followed by camera-based object estimates and integration with walking. Multi-limb manipulation may later benefit from RL.
 
 The terrain run finished separately at checkpoint 3029. Its model retains closed, rigid grippers so this first terrain adaptation stays compatible with the earlier five-surface baseline. The manipulation prototypes include the articulated fingers and backlash.
 
@@ -51,3 +51,29 @@ The first successful 39-second test lifted the 50 g sphere by 50.9 mm, moved and
 The object uses six-dimensional contact with provisional rolling friction (0.001 m), because the previous four-dimensional contact allowed the sphere to roll indefinitely. Finger backlash remains enabled. Initial shoulder sweep is -0.18 radians to keep the standing gripper clear of the object. A raised return waypoint avoids hitting the object after release. Contact verification uses simulation-only contact flags. There is no camera, grasp-force feedback implementation or hardware calibration yet.
 
 Results are saved in `whole_body_result.json`. Next work is placement accuracy, more object poses and explicit recovery. No RL training is started by this demo.
+
+## Faster IK and experimental ES residual
+
+The aim is to shorten the whole-body demonstration and explore small learned corrections while retaining balance checks.
+This is simulation research using known object poses, not a hardware-ready or end-to-end grasp policy. There is no vision or demonstrated generalization.
+
+`whole_body_pick_place_fast.py` scales the original phase durations by 0.8 without changing the baseline. The Windows sphere test reported Success, at least four supporting legs, 5.1 cm lift, 1.02 degrees peak tilt and about 19 mm placement error.
+
+`train_residual_es.py` compares positive and negative perturbations across sphere, box and cylinder. A 4 x 26 tanh residual corrects three joint actions and grip, using phase, shape, object offsets, grip and tilt. The score rewards grasp, lift, placement and success, and penalizes tilt and lost support.
+
+`../../policies/gripper_residual_snapshot.npz` is the pair-4 snapshot: weights (4, 26), max absolute value about 0.00085. `../../media/residual_es_sphere_snapshot.mp4` shows it on the scripted controller. Early runs of all three shapes reported Success, but improvement over the baseline has not been established.
+
+The trainer writes `../../policies/gripper_residual_es.npz` after each pair. `--resume` loads it and `--pairs` adds that many pairs. Without resume it starts at zero and overwrites the live checkpoint. Do not run multiple writers; keep a stable snapshot for evaluation.
+
+Tested on Windows with Python 3.14, MuJoCo 4.2.0, NumPy 2.6.0, Pillow 13.0.0 and imageio-ffmpeg 0.8.2 in `.venv-gripper`. The fast helper modules use repository assets without the full mjlab stack. WSL2 syntax checks pass, but Linux runtime and rendering are not yet verified.
+
+From the repository root in PowerShell:
+```powershell
+py -3.14 -m venv .venv-gripper
+.\.venv-gripper\Scripts\python.exe -m pip install mujoco==4.2.0 numpy==2.6.0 pillow==13.0.0 imageio-ffmpeg==0.8.2
+.\.venv-gripper\Scripts\python.exe tools\manipulation\whole_body_pick_place_fast.py --test
+.\.venv-gripper\Scripts\python.exe tools\manipulation\train_residual_es.py --pairs 1
+.\.venv-gripper\Scripts\python.exe tools\manipulation\render_residual_snapshot.py
+```
+
+The faster scripted video is `../../media/whole_body_pick_place_fast.mp4`; its metrics are in `whole_body_result_fast.json`.

@@ -191,7 +191,7 @@ This is a simulation project in progress. Neither walking nor manipulation has b
 
 Next steps are to improve placement accuracy, test more object positions and add recovery when a grasp fails. After that, camera-based object estimates can replace simulator coordinates. Combining walking, bracing and manipulation comes before experiments with two limbs holding one object.
 
-IK and conventional control are the starting point for simple manipulation. RL may be useful later for coordinating multiple contacts and adapting to uncertainty; no new manipulation training run is active.
+IK and conventional control are the starting point for simple manipulation. An experimental evolution-strategy residual has been started on the scripted known-pose controller; it is not a general grasp policy or demonstrated improvement. See [manipulation experiments](tools/manipulation/README.md#faster-ik-and-experimental-es-residual).
 
 Training was run on a laptop with an NVIDIA RTX 3060. The simulated actuator values are provisional and are not measured MG996R specs. The policy has not been validated on the physical robot.
 

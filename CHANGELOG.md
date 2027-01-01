@@ -1,5 +1,15 @@
 # Rocky V2 changes
 
+## Whole-robot IK manipulation
+
+- Added a known-position IK controller and state machine for one gripper, with the other four legs holding the robot's stance. The base and object remain physically free.
+- Added grasp confirmation, loss-of-grasp and tilt stops. A raised return waypoint prevents the gripper from disturbing the placed object.
+- Enabled sphere rolling friction through six-dimensional contact. Earlier contact settings modeled sliding and torsion but allowed continued rolling after release. The coefficient is provisional, not a measured material property.
+- Recorded one successful 39-second test: 50.9 mm lift, four supporting legs maintained, 1.21-degree peak tilt and about 23 mm final position error.
+- Kept the terrain policy and checkpoints unchanged. This controller does not use a camera, train a manipulation policy or yet combine walking and grasping.
+- Reorganized the README with a project map, separate terrain and manipulation sections, run instructions, test results and next steps.
+
+
 ## Repeating terrain and gripper prototypes
 
 - Continued the full checkpoint 770 for three hours, finishing at 3029. Saved both playback and resumable training files.

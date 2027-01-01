@@ -24,12 +24,9 @@ A five-second smoke test with the frozen checkpoint 770 actor, closed grippers a
 
 This is a native MuJoCo prototype with reset/step methods. It has not yet been registered as a batched mjlab training task. Its simple manipulation rewards will need tuning. No manipulation training is running.
 
-## Next training stages
+## Current direction
 
-1. Train grasp, lift and release on the supported rig with varied object positions and sizes.
-2. Train the robot to stop and support itself on the other limbs while one gripper reaches. Score support, tilt and unwanted contact alongside grasp success.
-3. Combine the walking actor with a controller that selects approach, brace, grasp, lift, carry and place. Continue using closed grippers during ordinary walking.
-4. Test carrying before adding uneven terrain. Verify that the released object stays at the target and that all five limbs can return to walking.
+Use IK and a state machine for simple pick-and-place first. Train no new grasp policy at this stage. The next work is placement accuracy, different object poses and recovery, followed by camera-based object estimates and integration with walking. Multi-limb manipulation may later benefit from RL.
 
 The terrain run finished separately at checkpoint 3029. Its model retains closed, rigid grippers so this first terrain adaptation stays compatible with the earlier five-surface baseline. The manipulation prototypes include the articulated fingers and backlash.
 
@@ -44,3 +41,13 @@ uv run --project ../mjlab-rocky python tools/manipulation/walk_grip_env.py
 ```
 
 The viewer repeats the scripted sequence at a target 1x simulation speed; Space pauses it. Actual rendering speed depends on the computer. The whole-robot smoke test uses the bundled checkpoint 770. Meshes are located through the installed mjlab package.
+
+## Whole-robot IK pick-and-place prototype
+
+From the repository root, run `uv run --project ../mjlab-rocky python tools/manipulation/whole_body_pick_place.py` for the native MuJoCo viewer, or add `--test` for a headless check. Space pauses; R resets. The script uses known object coordinates, numerical position IK for the three joints of gripper leg 2, and a timed state machine with grasp and balance checks. The other four legs hold their standing joint targets. The chassis remains free and no object attachment or external support force is used.
+
+The first successful 39-second test lifted the 50 g sphere by 50.9 mm, moved and released it, then returned the gripper without disturbing it. All four supporting legs maintained floor contact during manipulation; maximum base tilt was 1.21 degrees. Final placement error was about 23 mm against a 25 mm tolerance. This is one deterministic, nearby-object test, not a general manipulation controller.
+
+The object uses six-dimensional contact with provisional rolling friction (0.001 m), because the previous four-dimensional contact allowed the sphere to roll indefinitely. Finger backlash remains enabled. Initial shoulder sweep is -0.18 radians to keep the standing gripper clear of the object. A raised return waypoint avoids hitting the object after release. Contact verification uses simulation-only contact flags. There is no camera, grasp-force feedback implementation or hardware calibration yet.
+
+Results are saved in `whole_body_result.json`. Next work is placement accuracy, more object poses and explicit recovery. No RL training is started by this demo.

@@ -2,7 +2,21 @@
 
 Seeing Rocky use his grippers as feet in *Project Hail Mary* made me wonder how well that would work on a robot. I designed this pentapod and wrote its URDF to find out. Two legs end in three-finger grippers. The other three have rigid feet.
 
-I’m working on getting all five legs to share the load and land on their tips. Once Rocky can do that reliably, I want to try picking up and placing small objects with the same grippers.
+The project now has a learned walking policy and an initial IK-controlled pick-and-place demo. The aim is to use the same limbs for both support and manipulation. Everything here is still being tested in simulation.
+
+## Start here
+
+| Area | Current state | Where to go |
+| --- | --- | --- |
+| Robot design | Five legs, two three-finger grippers, three rigid feet | [Model and assets](src/mjlab/asset_zoo/robots/rocky_v2/) |
+| Walking | IK-guided PPO; latest saved terrain checkpoint is 3029 | [Latest terrain run](#latest-terrain-run) |
+| Manipulation | Known-position IK pick-and-place with four supporting legs | [Whole-robot pick-and-place](#whole-robot-pick-and-place) |
+| Gripper mechanics | Coupled opening, corrected hinge axes, approximate backlash | [Gripper experiments](#gripper-experiments) |
+| Setup | Install the mjlab overlay before running demos | [Installation and playback](#installation-and-playback) |
+
+**On this page:** [Walking video](#walking-on-uneven-ground) · [Rewards and training history](#how-the-walking-policy-developed) · [Earlier videos](#earlier-training-runs) · [Training](#training) · [Limitations and next steps](#limitations-and-next-steps)
+
+Detailed implementation changes are in the [changelog](CHANGELOG.md). Test measurements are in [results](results/).
 
 ## Walking on uneven ground
 
@@ -22,7 +36,7 @@ I ran the same walking policy on five surfaces in MuJoCo. Each shot shows four s
 
 Rocky drifted sideways the most on the ridges. Over the full 30-second run it moved 80 cm forward and 46 cm sideways. On flat ground it moved 140 cm forward and 23 cm sideways.
 
-The gripper fingers are fixed in this simulation. I still want to see how much play in the worm gears affects foot placement.
+The gripper fingers are fixed in this walking video and in the terrain policy. The separate manipulation experiments below include articulated fingers and approximate backlash.
 
 ## How the walking policy developed
 
@@ -57,11 +71,11 @@ That is the run behind checkpoint **770**. Its counter restarted after the trans
 
 The resulting gait is much more coordinated in the videos, and the same policy can make progress on the five test surfaces above. There is still sideways drift, especially on the ridges, and the physical robot has yet to be tested. The [changelog](CHANGELOG.md) and [reward configuration](src/mjlab/tasks/velocity/config/rocky_v2/env_cfgs.py) contain the implementation details.
 
-## Latest terrain run and gripper experiments
+## Latest terrain run
 
 The three-hour terrain run finished at **checkpoint 3029**, continuing from the full checkpoint 770. It used 128 simulated robots across flat ground, mats, ramps, ridges and waves. The courses repeat as the robot moves, so it can keep walking without reaching the end. Training episodes still last 90 seconds. A small sideways-drift penalty was added to the existing walking rewards.
 
-The [playback checkpoint](policies/rocky-terrain-3029.pt) and [full training checkpoint](policies/rocky-terrain-3029-full.pt) are saved. The full version includes the training state needed to resume. The earlier videos below still show checkpoint 770, not 3029.
+The [playback checkpoint](policies/rocky-terrain-3029.pt) and [full training checkpoint](policies/rocky-terrain-3029-full.pt) are saved. The full version includes the training state needed to resume. The five-terrain video above shows checkpoint 770, not 3029. The earlier progress videos are labeled with their own checkpoint numbers.
 
 After installing the mjlab overlay as described below, open the latest policy with:
 
@@ -70,6 +84,32 @@ uv run --project ../mjlab-rocky python tools/view_endless.py policies/rocky-terr
 ```
 
 Press 1–5 to switch terrain, R to restart and Space to pause.
+
+## Whole-robot pick-and-place
+
+The first whole-robot manipulation demo uses **IK and a state machine**, with the object's position supplied by the simulator. One gripper reaches while the other four legs hold their standing joint targets. The body is free to move: there is no support stand, base weld or attachment holding the object to the fingers.
+
+The sequence is **brace → raise → open → approach → lower → grasp → lift → move → place → release → withdraw → return to stance**. It checks for a grasp before lifting and stops on excessive tilt or a lost grasp. A raised return waypoint keeps the fingers clear of the released object.
+
+| Measurement | First successful test |
+| --- | ---: |
+| Object | 50 g sphere, 50 mm diameter |
+| Object lift | 50.9 mm |
+| Maximum base tilt | 1.21° |
+| Supporting legs in contact throughout manipulation | 4 |
+| Final placement error | About 23 mm, within a 25 mm tolerance |
+
+This is one deterministic test with a nearby object. It does not establish reliability across object positions, shapes or physical hardware. The sphere uses provisional rolling friction; finger backlash is still included. Grasp checks currently read simulator contacts, so equivalent sensing must be addressed before deployment.
+
+```bash
+uv run --project ../mjlab-rocky python tools/manipulation/whole_body_pick_place.py
+```
+
+Press **Space** to pause and **R** to restart. Add `--test` to run without the viewer and save a report next to the script. See the [recorded result](results/whole_body_pick_place.json), [controller](tools/manipulation/whole_body_pick_place.py) and [manipulation notes](tools/manipulation/README.md).
+
+This demo does not run the walking policy or train an RL policy. Walking and manipulation are separate controllers for now.
+
+## Gripper experiments
 
 I also started a separate gripper experiment. The fingers open up to 60 degrees with corrected axle positions and approximately 5 mm of fingertip play. A scripted test uses the actual gripper geometry to grip, lift and place a 50 g sphere. This is a supported bench test, not a trained manipulation policy. The worm ratio and physical actuator behaviour still need calibration.
 
@@ -98,7 +138,7 @@ At iteration 28,799, Rocky moved forward on the tips of its feet, but Claw1 and 
 - `src/mjlab/asset_zoo/robots/rocky_v2/`: Rocky V2 MJCF, visual meshes, collision meshes, and actuator setup.
 - `src/mjlab/tasks/velocity/config/rocky_v2/`: velocity-tracking environment, rewards, and PPO settings.
 
-## Run checkpoint 770
+## Installation and playback
 
 See the [changelog](CHANGELOG.md) for the gait changes, reward weights and reasons behind them. The [five recorded test results](results/terrain50_770.json) include tilt, foot use and displacement.
 
@@ -132,9 +172,13 @@ The train command starts from scratch. I started the 770 run by [fitting a previ
 
 The two terrain training tasks are `Mjlab-Velocity-Terrain-Rocky-V2-Imitation` and `Mjlab-Velocity-Terrain50mm-Rocky-V2-Imitation`. The original `Mjlab-Velocity-Flat-Rocky-V2` task is still available.
 
-## Current state
+## Limitations and next steps
 
-This is a simulation project in progress, not a finished walking controller.
+This is a simulation project in progress. Neither walking nor manipulation has been validated on the physical robot.
+
+Next steps are to improve placement accuracy, test more object positions and add recovery when a grasp fails. After that, camera-based object estimates can replace simulator coordinates. Combining walking, bracing and manipulation comes before experiments with two limbs holding one object.
+
+IK and conventional control are the starting point for simple manipulation. RL may be useful later for coordinating multiple contacts and adapting to uncertainty; no new manipulation training run is active.
 
 Training was run on a laptop with an NVIDIA RTX 3060. The simulated actuator values are provisional and are not measured MG996R specs. The policy has not been validated on the physical robot.
 

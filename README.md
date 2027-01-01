@@ -20,9 +20,9 @@ Detailed implementation changes are in the [changelog](CHANGELOG.md). Test measu
 
 ## Walking on uneven ground
 
-[![Ten Rocky V2 robots on five terrains at checkpoint 3029](media/rocky-v2-terrain-3029.jpg)](media/rocky-v2-terrain-3029.mp4)
+[![Ten Rocky V2 robots on five terrains at checkpoint 3029](media/rocky-v2-terrain-3029.gif)](media/rocky-v2-terrain-3029.mp4)
 
-**[Checkpoint 3029 video file (download to watch)](media/rocky-v2-terrain-3029.mp4)** · [Download MP4](media/rocky-v2-terrain-3029.mp4?raw=true) · 10 seconds · 1080p · 50 fps · 1× simulation speed
+[Download GIF](media/rocky-v2-terrain-3029.gif?raw=1) | **[Checkpoint 3029 video file (download to watch)](media/rocky-v2-terrain-3029.mp4)** · [Download MP4](media/rocky-v2-terrain-3029.mp4?raw=true) · 10 seconds · 1080p · 50 fps · 1× simulation speed
 
 Five views play simultaneously, with two independently simulated robots per terrain: flat ground, 5 cm mats, an 8° ramp, 5 cm ridges and waves. All ten use the saved checkpoint **3029**. The views are combined for readability; these are separate physics rollouts, not ten interacting robots in a shared scene.
 
@@ -117,7 +117,7 @@ The [manipulation notes](tools/manipulation/README.md) explain the supported tes
 
 ### Earlier terrain test — checkpoint 770
 
-[![Rocky V2 walking on the ramp, staggered ridges and rolling terrain in MuJoCo](media/rocky-v2-terrain-770.jpg)](media/rocky-v2-terrain-770.mp4)
+[![Rocky V2 walking on the ramp, staggered ridges and rolling terrain in MuJoCo](media/rocky-v2-terrain-770.gif)](media/rocky-v2-terrain-770.mp4)
 
 **[Watch the 20-second terrain test](media/rocky-v2-terrain-770.mp4)** · [Download MP4](media/rocky-v2-terrain-770.mp4?raw=true) · 1080p · 50 fps · real time
 
@@ -138,7 +138,7 @@ The gripper fingers are fixed in this walking video and in the terrain policy. T
 
 [Watch the 10-second close-up at iteration 28,799](media/rocky-v2-128-robots-final-iteration-28799.mp4). The policy runs in 128 parallel MuJoCo environments. The camera follows one robot so you can see the legs in detail.
 
-[![Selected MuJoCo checkpoints from iteration 0 through 28,799](media/rocky-v2-progress-iteration-0-to-28799.jpg)](media/rocky-v2-progress-iteration-0-to-28799.mp4)
+[![Selected MuJoCo checkpoints from iteration 0 through 28,799](media/rocky-v2-progress-iteration-0-to-28799.gif)](media/rocky-v2-progress-iteration-0-to-28799.mp4)
 
 [Watch the 30-second training progression](media/rocky-v2-progress-iteration-0-to-28799.mp4). It shows six saved checkpoints—0, 4,000, 9,000, 14,050, 24,150, and 28,799—for five seconds each in the same scene. Training resumed and the reward settings changed between runs, so this is a sequence of real milestones rather than one uninterrupted run.
 
@@ -194,6 +194,32 @@ Next steps are to improve placement accuracy, test more object positions and add
 IK and conventional control are the starting point for simple manipulation. An experimental evolution-strategy residual has been started on the scripted known-pose controller; it is not a general grasp policy or demonstrated improvement. See [manipulation experiments](tools/manipulation/README.md#faster-ik-and-experimental-es-residual).
 
 Training was run on a laptop with an NVIDIA RTX 3060. The simulated actuator values are provisional and are not measured MG996R specs. The policy has not been validated on the physical robot.
+
+## More animations
+
+Full-duration GIFs at reduced resolution and frame rate. MP4 links are here or above.
+
+### Close-up at iteration 28,799
+![Close-up at iteration 28,799][final] [Download GIF][final]
+
+### Progress to iteration 28,799
+![Training progression through iteration 28,799][progress] [Download GIF][progress]
+
+### Terrain checkpoint 770
+![Terrain run at checkpoint 770][terrain770] [Download GIF][terrain770]
+
+### Full training progress
+![Full training progress][trainfull] [Download GIF][trainfull] | [MP4](media/rocky-v2-training-progress-full.mp4?raw=1)
+
+### Training progress
+![Training progress][train] [Download GIF][train] | [MP4](media/rocky-v2-training-progress.mp4?raw=1)
+
+[final]: media/rocky-v2-128-robots-final-iteration-28799.gif?raw=1
+[progress]: media/rocky-v2-progress-iteration-0-to-28799.gif?raw=1
+[terrain770]: media/rocky-v2-terrain-770.gif?raw=1
+[trainfull]: media/rocky-v2-training-progress-full.gif?raw=1
+[train]: media/rocky-v2-training-progress.gif?raw=1
+
 
 ## Credit
 

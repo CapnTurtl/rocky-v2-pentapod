@@ -77,3 +77,17 @@ py -3.14 -m venv .venv-gripper
 ```
 
 The faster scripted video is `../../media/whole_body_pick_place_fast.mp4`; its metrics are in `whole_body_result_fast.json`.
+
+### Animated previews
+
+**Faster scripted IK/state machine**
+
+![Faster scripted whole-body pick and place](../../media/whole_body_pick_place_fast.gif)
+
+[Download GIF](../../media/whole_body_pick_place_fast.gif?raw=1) | [Full MP4](../../media/whole_body_pick_place_fast.mp4)
+
+**ES residual + scripted IK**
+
+![Early pair-4 ES residual on scripted IK](../../media/residual_es_sphere_snapshot.gif)
+
+[Download GIF](../../media/residual_es_sphere_snapshot.gif?raw=1) | [Full MP4](../../media/residual_es_sphere_snapshot.mp4)

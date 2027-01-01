@@ -20,23 +20,15 @@ Detailed implementation changes are in the [changelog](CHANGELOG.md). Test measu
 
 ## Walking on uneven ground
 
-[![Rocky V2 walking on the ramp, staggered ridges and rolling terrain in MuJoCo](media/rocky-v2-terrain-770.jpg)](media/rocky-v2-terrain-770.mp4)
+[![Ten Rocky V2 robots on five terrains at checkpoint 3029](media/rocky-v2-terrain-3029.jpg)](media/rocky-v2-terrain-3029.mp4)
 
-**[Watch the 20-second terrain test](media/rocky-v2-terrain-770.mp4)** · [Download MP4](media/rocky-v2-terrain-770.mp4?raw=true) · 1080p · 50 fps · real time
+**[Watch checkpoint 3029 on all five terrains](media/rocky-v2-terrain-3029.mp4)** · [Download MP4](media/rocky-v2-terrain-3029.mp4?raw=true) · 10 seconds · 1080p · 50 fps · 1× simulation speed
 
-I ran the same walking policy on five surfaces in MuJoCo. Each shot shows four seconds from a separate run. Checkpoint 770 comes from a newer training run that uses inverse kinematics to guide the gait.
+Five views play simultaneously, with two independently simulated robots per terrain: flat ground, 5 cm mats, an 8° ramp, 5 cm ridges and waves. All ten use the saved checkpoint **3029**. The views are combined for readability; these are separate physics rollouts, not ten interacting robots in a shared scene.
 
-| Time | Surface |
-| --- | --- |
-| 0:00 | Flat ground |
-| 0:04 | 8° ramp |
-| 0:08 | 5 cm mats |
-| 0:12 | 5 cm staggered ridges |
-| 0:16 | Rolling terrain with peaks up to 5 cm |
+Each frame advances the simulations by 20 ms. The clip begins after one second of settling and shows the actual policy controlling the joints. The grippers remain closed and rigid in this walking model. Articulated grippers and approximate backlash are tested separately in the manipulation demos.
 
-Rocky drifted sideways the most on the ridges. Over the full 30-second run it moved 80 cm forward and 46 cm sideways. On flat ground it moved 140 cm forward and 23 cm sideways.
-
-The gripper fingers are fixed in this walking video and in the terrain policy. The separate manipulation experiments below include articulated fingers and approximate backlash.
+The [rendering script](tools/render_terrain_3029.py) and [recording measurements](results/terrain3029_video.json) are included. This short clip is a demonstration, not a long-duration terrain evaluation.
 
 ## How the walking policy developed
 
@@ -75,7 +67,7 @@ The resulting gait is much more coordinated in the videos, and the same policy c
 
 The three-hour terrain run finished at **checkpoint 3029**, continuing from the full checkpoint 770. It used 128 simulated robots across flat ground, mats, ramps, ridges and waves. The courses repeat as the robot moves, so it can keep walking without reaching the end. Training episodes still last 90 seconds. A small sideways-drift penalty was added to the existing walking rewards.
 
-The [playback checkpoint](policies/rocky-terrain-3029.pt) and [full training checkpoint](policies/rocky-terrain-3029-full.pt) are saved. The full version includes the training state needed to resume. The five-terrain video above shows checkpoint 770, not 3029. The earlier progress videos are labeled with their own checkpoint numbers.
+The [playback checkpoint](policies/rocky-terrain-3029.pt) and [full training checkpoint](policies/rocky-terrain-3029-full.pt) are saved. The full version includes the training state needed to resume. The main five-terrain video above now shows checkpoint 3029. Earlier videos below retain their original checkpoint labels.
 
 After installing the mjlab overlay as described below, open the latest policy with:
 
@@ -122,6 +114,27 @@ uv run --project ../mjlab-rocky python tools/manipulation/view_pick_place.py
 The [manipulation notes](tools/manipulation/README.md) explain the supported test and the separate 17-action walking/gripping prototype. The terrain policy still walks with rigid, closed grippers.
 
 ## Earlier training runs
+
+### Earlier terrain test — checkpoint 770
+
+[![Rocky V2 walking on the ramp, staggered ridges and rolling terrain in MuJoCo](media/rocky-v2-terrain-770.jpg)](media/rocky-v2-terrain-770.mp4)
+
+**[Watch the 20-second terrain test](media/rocky-v2-terrain-770.mp4)** · [Download MP4](media/rocky-v2-terrain-770.mp4?raw=true) · 1080p · 50 fps · real time
+
+I ran the same walking policy on five surfaces in MuJoCo. Each shot shows four seconds from a separate run. Checkpoint 770 comes from a newer training run that uses inverse kinematics to guide the gait.
+
+| Time | Surface |
+| --- | --- |
+| 0:00 | Flat ground |
+| 0:04 | 8° ramp |
+| 0:08 | 5 cm mats |
+| 0:12 | 5 cm staggered ridges |
+| 0:16 | Rolling terrain with peaks up to 5 cm |
+
+Rocky drifted sideways the most on the ridges. Over the full 30-second run it moved 80 cm forward and 46 cm sideways. On flat ground it moved 140 cm forward and 23 cm sideways.
+
+The gripper fingers are fixed in this walking video and in the terrain policy. The separate manipulation experiments below include articulated fingers and approximate backlash.
+
 
 [Watch the 10-second close-up at iteration 28,799](media/rocky-v2-128-robots-final-iteration-28799.mp4). The policy runs in 128 parallel MuJoCo environments. The camera follows one robot so you can see the legs in detail.
 

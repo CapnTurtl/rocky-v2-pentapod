@@ -1,5 +1,11 @@
 # Rocky V2 changes
 
+## Checkpoint 3029 terrain video
+
+- Replaced the main terrain video with a 10-second, 1080p, 50 fps recording of checkpoint 3029. Five terrain views play together, with two independently controlled robots in each view.
+- Preserved the checkpoint 770 video under earlier training runs. Added the renderer and recording measurements. No policy weights or terrain physics were changed for this video.
+
+
 ## Whole-robot IK manipulation
 
 - Added a known-position IK controller and state machine for one gripper, with the other four legs holding the robot's stance. The base and object remain physically free.

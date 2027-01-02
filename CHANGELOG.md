@@ -1,5 +1,11 @@
 # Rocky V2 changes
 
+## Faster manipulation and project documentation
+
+- Added a faster scripted IK demonstration and experimental ES residual controller with animated previews (previous commits).
+- Reorganized the main README around current walking and manipulation demos, saved policies, setup and roadmap. Archived the detailed training narrative in docs/HISTORY.md.
+
+
 ## Checkpoint 3029 terrain video
 
 - Replaced the main terrain video with a 10-second, 1080p, 50 fps recording of checkpoint 3029. Five terrain views play together, with two independently controlled robots in each view.
@@ -57,3 +63,4 @@ These are the [configured weights](src/mjlab/tasks/velocity/config/rocky_v2/env_
 I tested the same flat-ground policy on five [courses](src/mjlab/tasks/velocity/config/rocky_v2/terrain.py) to see where the gait breaks down. Terrain training uses height above the local surface so climbing a ramp does not count as standing too tall.
 
 In the [30-second tests](results/terrain50_770.json), the ridges produced the most sideways drift (46 cm) and the largest peak tilt (13.9°). These are single simulated trials. The gripper fingers are still rigid and worm gear backlash remains untested.
+

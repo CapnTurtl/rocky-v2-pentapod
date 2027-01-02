@@ -13,11 +13,11 @@ from fast_spaces import Box
 HERE=Path(__file__).resolve().parent
 
 class RockyWalkGrip:
-    def __init__(self, shape='sphere'):
+    def __init__(self, shape='sphere', drive=None, mass=.05, camera=False, setup_scene=None):
         source=HERE/'gripper_builder_fast.py'
         ns={'__file__':str(source)}
         exec(compile(source.read_text().split("if '--test' in sys.argv:")[0],str(source),'exec'),ns)
-        root=ET.parse(ns['xml']).getroot()
+        root=ET.parse(ns['xml'].with_name('rocky_camera.xml') if camera else ns['xml']).getroot()
         root.find('compiler').set('meshdir',str(ns['xml'].parent/'meshes'))
         root.find('option').set('timestep','.001')
         root.find('option').set('iterations','60')
@@ -27,24 +27,30 @@ class RockyWalkGrip:
         act=ET.SubElement(root,'actuator')
         for name in self.names:
             ET.SubElement(act,'position',name=name+'_servo',joint=name,kp='10',kv='.3',forcerange='-1 1')
-        for name in ns['fingers']:
-            body=root.find(f'.//body[@name="{name}"]')
-            for joint in ns['root'].findall(f'.//body[@name="{name}"]/joint'):
-                body.append(copy.deepcopy(joint))
-        root.append(copy.deepcopy(ns['root'].find('equality')))
-        for actuator in ns['root'].find('actuator'):act.append(copy.deepcopy(actuator))
+        self.drive = drive
+        if drive is not None:
+            drive.install(root, ns['root'], act)
+        else:
+            for name in ns['fingers']:
+                body=root.find(f'.//body[@name="{name}"]')
+                for joint in ns['root'].findall(f'.//body[@name="{name}"]/joint'):
+                    body.append(copy.deepcopy(joint))
+            root.append(copy.deepcopy(ns['root'].find('equality')))
+            for actuator in ns['root'].find('actuator'):act.append(copy.deepcopy(actuator))
         world=root.find('worldbody')
         obj=ET.SubElement(world,'body',name='object',pos='.65 0 .025')
         ET.SubElement(obj,'freejoint',name='object_free')
-        ET.SubElement(obj,'geom',name='object',type=shape,size={'sphere':'.025','box':'.025 .025 .025','cylinder':'.025 .025'}[shape],mass='.05',rgba='.92 .48 .15 1',contype='256',conaffinity='223',friction='.8 .005 .0001',condim='4')
+        ET.SubElement(obj,'geom',name='object',type=shape,size={'sphere':'.025','box':'.025 .025 .025','cylinder':'.025 .025'}[shape],mass=str(mass),rgba='.92 .48 .15 1',contype='256',conaffinity='223',friction='.8 .005 .0001',condim='4')
         ET.SubElement(world,'site',name='place_target',type='cylinder',pos='.85 .18 .001',size='.04 .001',rgba='.1 .8 .5 .7')
+        if setup_scene is not None:
+            setup_scene(root)
         self.model=mj.MjModel.from_xml_string(ET.tostring(root,encoding='unicode'))
         self.data=mj.MjData(self.model)
         self.q=np.array([self.model.joint(n).qposadr[0] for n in self.names])
         self.v=np.array([self.model.joint(n).dofadr[0] for n in self.names])
         self.fingers=ns['fingers']
         self.finger_q=np.array([self.model.joint(n+'_drive').qposadr[0] for n in self.fingers])
-        self.play_q=np.array([self.model.joint(n+'_play').qposadr[0] for n in self.fingers])
+        self.play_q=None if drive else np.array([self.model.joint(n+'_play').qposadr[0] for n in self.fingers])
         self.object_q=self.model.joint('object_free').qposadr[0]
         self.object_v=self.model.joint('object_free').dofadr[0]
         self.object_gid=self.model.geom('object').id
@@ -73,6 +79,12 @@ class RockyWalkGrip:
         args=(elapsed%100)*np.arange(1,11)*2*np.pi/100
         return np.r_[ramp*np.sin(args),ramp*np.cos(args),ramp]
 
+    def mesh_offsets(self):
+        if self.drive is None:
+            return self.data.qpos[self.play_q]
+        shafts = [self.data.joint(f'shaft{i}').qpos[0] for i in (2, 3)]
+        return self.data.qpos[self.finger_q] - np.repeat(shafts, 3)/self.drive.ratio
+
     def observe(self):
         R=self.data.body('Base_Link').xmat.reshape(3,3)
         base=self.data.body('Base_Link').xpos
@@ -86,7 +98,7 @@ class RockyWalkGrip:
                       self.data.qpos[self.q]-self.neutral,self.data.qvel[self.v],self.previous,self.command,self.clock()].astype(np.float32)
         task=np.r_[R.T@(obj-base),R.T@(self.target-base),
                    R.T@self.data.qvel[self.object_v:self.object_v+3],
-                   self.data.qpos[self.finger_q],self.data.qpos[self.play_q],
+                   self.data.qpos[self.finger_q],self.mesh_offsets(),
                    self.contacts,float(self.lifted)].astype(np.float32)
         return {'locomotion':walking,'task':task}
 

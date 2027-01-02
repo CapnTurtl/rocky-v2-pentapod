@@ -14,8 +14,8 @@ from walk_grip_env_fast import RockyWalkGrip
 HERE = Path(__file__).resolve().parent
 
 class PickPlace:
-    def __init__(self):
-        self.env = RockyWalkGrip()
+    def __init__(self, env=None):
+        self.env = env if env is not None else RockyWalkGrip()
         self.m, self.d = self.env.model, self.env.data
         # Enable rolling friction for the sphere, not just sliding/torsion.
         self.m.geom('object').condim[:] = 6

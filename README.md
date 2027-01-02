@@ -20,6 +20,18 @@ Early reinforcement learning produced uneven stepping and inward-folding legs. I
 
 ## Manipulation
 
+[![Rocky balancing on three legs and lifting a tray by both handles](media/rocky-tray.png)](docs/PICKUP.md)
+
+When Rocky picks up a tray, two of its feet become hands. That leaves just three legs to balance the body. I wanted to see whether the same grippers could also pick up a large box by squeezing its sides, without needing handles.
+
+The current simulator combines **GraspNet**, inverse kinematics and pickup checkpoint **15,152**. If the first grasp fails, Rocky can shift its stance, approach from a different angle or move the object and look again. A cylinder that slipped through the fingers upright was easier to grip after Rocky tipped it sideways.
+
+In a small first-attempt test, the baseline and the new imitation-learning controller each held **3 of 8 objects** for three seconds. The box, tray and large box passed. Small, round objects remain a challenge.
+
+[How the controller works and how to run it](docs/PICKUP.md) · [Eight-object comparison](results/pickup-pilot/report.md) · [Camera model](src/mjlab/asset_zoo/robots/rocky_v2/xmls/rocky_camera.xml)
+
+### Earlier known-position pick and place
+
 [![Faster whole-robot pick-and-place](media/whole_body_pick_place_fast.gif)](media/whole_body_pick_place_fast.mp4?raw=true)
 
 [Full video](media/whole_body_pick_place_fast.mp4?raw=true)
@@ -74,6 +86,8 @@ Press **R** to restart and **Space** to pause. The faster demo uses a lightweigh
 
 | File | Purpose |
 | --- | --- |
+| [Pickup 15,152](tools/manipulation/pickup_runs/20270102_032304/latest.npz) | Frozen pickup baseline used by the planner |
+| [Pickup pilot](policies/pickup-pilot.npz) | Experimental correction on top of 15,152 |
 | [Terrain 3029](policies/rocky-terrain-3029.pt) | Latest walking actor for playback |
 | [Terrain 3029 full](policies/rocky-terrain-3029-full.pt) | Actor, critic and optimizer for PPO continuation |
 | [Checkpoint 770](policies/rocky-770.pt) | Earlier IK-guided walking actor |
@@ -98,9 +112,11 @@ Press **R** to restart and **Space** to pause. The faster demo uses a lightweigh
 - [x] IK-guided PPO and varied terrain training
 - [x] Gripper articulation and approximate backlash
 - [x] Known-position whole-robot pick-and-place
-- [ ] Test reliability across object positions, shapes and weights; add recovery
-- [ ] Camera-based localization and integration with walking
-- [ ] Multi-limb manipulation and physical validation
+- [x] Test eight pickup setups and add bounded recovery
+- [x] Demonstrate two-handed pickup and simulated depth-based grasp proposals
+- [ ] Improve first-attempt success across randomized object positions, friction and mass
+- [ ] Walk with a payload using three or four supporting legs
+- [ ] Validate the grippers, sensors and loaded gait on hardware
 
 Training ran on an RTX 3060 laptop. Walking and manipulation currently run as separate controllers. Hardware deployment will require calibrated actuators, feedback and state estimation.
 

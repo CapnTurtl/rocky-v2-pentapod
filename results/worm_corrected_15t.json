@@ -1,0 +1,445 @@
+{
+  "drive": {
+    "teeth": 15,
+    "starts": 1,
+    "torque": 0.035,
+    "efficiency": 0.55,
+    "drag": 0.003,
+    "speed": 32.0,
+    "play_mm": 5.0
+  },
+  "trials": [
+    {
+      "shape": "sphere",
+      "grams": 25,
+      "offset_mm": [
+        0,
+        0
+      ],
+      "result": "Success",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.9702373050036208,
+      "supporting_legs": 4,
+      "lift_mm": 50.19597852979902,
+      "error_mm": 0.4232996118369399,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "sphere",
+      "grams": 25,
+      "offset_mm": [
+        -8,
+        -10
+      ],
+      "result": "Success",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.970992409059265,
+      "supporting_legs": 4,
+      "lift_mm": 50.30567016927263,
+      "error_mm": 0.45616490010057525,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "sphere",
+      "grams": 25,
+      "offset_mm": [
+        10,
+        12
+      ],
+      "result": "Success",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.9705578274214038,
+      "supporting_legs": 4,
+      "lift_mm": 45.71633984658279,
+      "error_mm": 2.748634853607826,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "sphere",
+      "grams": 50,
+      "offset_mm": [
+        0,
+        0
+      ],
+      "result": "Success",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.9718894685750444,
+      "supporting_legs": 4,
+      "lift_mm": 50.38976123653917,
+      "error_mm": 0.7923713615627423,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "sphere",
+      "grams": 50,
+      "offset_mm": [
+        -8,
+        -10
+      ],
+      "result": "Success",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.9726198717927631,
+      "supporting_legs": 4,
+      "lift_mm": 50.518971834956965,
+      "error_mm": 0.6500141045497254,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "sphere",
+      "grams": 50,
+      "offset_mm": [
+        10,
+        12
+      ],
+      "result": "Success",
+      "retry": 1,
+      "first_failure": "Stopped: lost grasp",
+      "tilt_deg": 1.0646349024568087,
+      "supporting_legs": 4,
+      "lift_mm": 56.448509288397865,
+      "error_mm": 23.933265817208625,
+      "seconds": 47.659999999979625
+    },
+    {
+      "shape": "sphere",
+      "grams": 100,
+      "offset_mm": [
+        0,
+        0
+      ],
+      "result": "Success",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.9781924863542805,
+      "supporting_legs": 4,
+      "lift_mm": 49.56499055791553,
+      "error_mm": 0.5387088069087088,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "sphere",
+      "grams": 100,
+      "offset_mm": [
+        -8,
+        -10
+      ],
+      "result": "Success",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.9786902201726332,
+      "supporting_legs": 4,
+      "lift_mm": 49.69281101099666,
+      "error_mm": 0.48814214746281276,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "sphere",
+      "grams": 100,
+      "offset_mm": [
+        10,
+        12
+      ],
+      "result": "Stopped: lost grasp",
+      "retry": 1,
+      "first_failure": "Stopped: lost grasp",
+      "tilt_deg": 0.9620544948405315,
+      "supporting_legs": 4,
+      "lift_mm": 10.325417335998448,
+      "error_mm": 11.598228009202437,
+      "seconds": 24.980000000007546
+    },
+    {
+      "shape": "box",
+      "grams": 25,
+      "offset_mm": [
+        0,
+        0
+      ],
+      "result": "Success",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.9706904139963052,
+      "supporting_legs": 4,
+      "lift_mm": 46.586334101805285,
+      "error_mm": 12.406839441596327,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "box",
+      "grams": 25,
+      "offset_mm": [
+        -8,
+        -10
+      ],
+      "result": "Success",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.9714701570715855,
+      "supporting_legs": 4,
+      "lift_mm": 45.77837876031163,
+      "error_mm": 13.329448149249572,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "box",
+      "grams": 25,
+      "offset_mm": [
+        10,
+        12
+      ],
+      "result": "Success",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.9686363700687958,
+      "supporting_legs": 4,
+      "lift_mm": 41.31486829933529,
+      "error_mm": 12.445939987422532,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "box",
+      "grams": 50,
+      "offset_mm": [
+        0,
+        0
+      ],
+      "result": "Success",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.9790429795675368,
+      "supporting_legs": 4,
+      "lift_mm": 44.152846152162745,
+      "error_mm": 5.080679952683558,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "box",
+      "grams": 50,
+      "offset_mm": [
+        -8,
+        -10
+      ],
+      "result": "Success",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.9658094367502698,
+      "supporting_legs": 4,
+      "lift_mm": 46.26554185316877,
+      "error_mm": 9.605433028229145,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "box",
+      "grams": 50,
+      "offset_mm": [
+        10,
+        12
+      ],
+      "result": "Success",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.9855257625432848,
+      "supporting_legs": 4,
+      "lift_mm": 41.782932487498265,
+      "error_mm": 21.162061216974077,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "box",
+      "grams": 100,
+      "offset_mm": [
+        0,
+        0
+      ],
+      "result": "Placement checks failed",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.9852627675583547,
+      "supporting_legs": 4,
+      "lift_mm": 39.33830621998005,
+      "error_mm": 5.250519353323371,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "box",
+      "grams": 100,
+      "offset_mm": [
+        -8,
+        -10
+      ],
+      "result": "Success",
+      "retry": 1,
+      "first_failure": "Stopped: lost grasp",
+      "tilt_deg": 1.04221658521299,
+      "supporting_legs": 4,
+      "lift_mm": 49.931349392626466,
+      "error_mm": 4.328183216273459,
+      "seconds": 42.95999999999058
+    },
+    {
+      "shape": "box",
+      "grams": 100,
+      "offset_mm": [
+        10,
+        12
+      ],
+      "result": "Stopped: grasp not confirmed",
+      "retry": 1,
+      "first_failure": "Stopped: lost grasp",
+      "tilt_deg": 0.9528218801518323,
+      "supporting_legs": 4,
+      "lift_mm": 0,
+      "error_mm": 29.14242369886432,
+      "seconds": 28.800000000012215
+    },
+    {
+      "shape": "cylinder",
+      "grams": 25,
+      "offset_mm": [
+        0,
+        0
+      ],
+      "result": "Success",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.967367607885613,
+      "supporting_legs": 4,
+      "lift_mm": 48.496766555321514,
+      "error_mm": 6.349058787150862,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "cylinder",
+      "grams": 25,
+      "offset_mm": [
+        -8,
+        -10
+      ],
+      "result": "Success",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.9680374411180649,
+      "supporting_legs": 4,
+      "lift_mm": 47.62107648753668,
+      "error_mm": 6.529281291930409,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "cylinder",
+      "grams": 25,
+      "offset_mm": [
+        10,
+        12
+      ],
+      "result": "Success",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.9694418001699968,
+      "supporting_legs": 4,
+      "lift_mm": 47.9225627939764,
+      "error_mm": 4.411646346356259,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "cylinder",
+      "grams": 50,
+      "offset_mm": [
+        0,
+        0
+      ],
+      "result": "Success",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.9708526397309256,
+      "supporting_legs": 4,
+      "lift_mm": 48.871836041396186,
+      "error_mm": 4.168625023630578,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "cylinder",
+      "grams": 50,
+      "offset_mm": [
+        -8,
+        -10
+      ],
+      "result": "Success",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.9723263033011286,
+      "supporting_legs": 4,
+      "lift_mm": 48.38893089676195,
+      "error_mm": 4.047794098343943,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "cylinder",
+      "grams": 50,
+      "offset_mm": [
+        10,
+        12
+      ],
+      "result": "Success",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.9742823947307443,
+      "supporting_legs": 4,
+      "lift_mm": 46.37482430505439,
+      "error_mm": 4.700662954814735,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "cylinder",
+      "grams": 100,
+      "offset_mm": [
+        0,
+        0
+      ],
+      "result": "Success",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.9783152018896708,
+      "supporting_legs": 4,
+      "lift_mm": 48.35979100570618,
+      "error_mm": 4.042430102356003,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "cylinder",
+      "grams": 100,
+      "offset_mm": [
+        -8,
+        -10
+      ],
+      "result": "Success",
+      "retry": 0,
+      "first_failure": "",
+      "tilt_deg": 0.979000785140728,
+      "supporting_legs": 4,
+      "lift_mm": 48.3331787815511,
+      "error_mm": 4.205043739400764,
+      "seconds": 31.200000000015148
+    },
+    {
+      "shape": "cylinder",
+      "grams": 100,
+      "offset_mm": [
+        10,
+        12
+      ],
+      "result": "Stopped: lost grasp",
+      "retry": 1,
+      "first_failure": "Stopped: lost grasp",
+      "tilt_deg": 0.9733259774285455,
+      "supporting_legs": 4,
+      "lift_mm": 8.506219875988528,
+      "error_mm": 22.67625658468844,
+      "seconds": 25.300000000007937
+    }
+  ]
+}

@@ -1,5 +1,12 @@
 # Rocky V2 changes
 
+## Camera-guided pickup and recovery
+
+- Added a simulated RGB-D camera and mount, plus a shared worm drive with 15-tooth wheels to model finger play under load.
+- Connected GraspNet proposals to the finger geometry and IK checks. Added alternative approaches, stance shifts and object repositioning after missed grasps.
+- Added checkpoint 15,152, demonstration collection, behaviour cloning and paired reward-based updates. Training and walking remain separate.
+- Published [the paired pilot results](results/pickup-pilot/report.md). Both controllers passed three of eight first attempts. See [pickup notes](docs/PICKUP.md) for limitations and setup.
+
 ## Faster manipulation and project documentation
 
 - Added a faster scripted IK demonstration and experimental ES residual controller with animated previews (previous commits).
@@ -63,4 +70,3 @@ These are the [configured weights](src/mjlab/tasks/velocity/config/rocky_v2/env_
 I tested the same flat-ground policy on five [courses](src/mjlab/tasks/velocity/config/rocky_v2/terrain.py) to see where the gait breaks down. Terrain training uses height above the local surface so climbing a ramp does not count as standing too tall.
 
 In the [30-second tests](results/terrain50_770.json), the ridges produced the most sideways drift (46 cm) and the largest peak tilt (13.9°). These are single simulated trials. The gripper fingers are still rigid and worm gear backlash remains untested.
-

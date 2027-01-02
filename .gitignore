@@ -1,0 +1,11 @@
+*.log
+*.err
+MUJOCO_LOG.TXT
+__pycache__/
+*.pyc
+.venv*/
+tools/manipulation/pickup_pilots/
+tools/manipulation/pickup_runs/*
+!tools/manipulation/pickup_runs/20270102_032304/
+tools/manipulation/pickup_runs/20270102_032304/*
+!tools/manipulation/pickup_runs/20270102_032304/latest.npz

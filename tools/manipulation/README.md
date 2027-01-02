@@ -1,6 +1,6 @@
 # Rocky grasping experiments
 
-Terrain training was confirmed to be advancing before these experiments began. These prototypes run on the CPU and do not update the walking policy.
+Start with the [camera-guided pickup guide](../../docs/PICKUP.md) for GraspNet, two-handed IK, retries and training. The earlier bench tests below explain how the gripper model developed. Walking and pickup have separate checkpoints.
 
 ## Supported gripper tasks
 
@@ -91,3 +91,16 @@ The faster scripted video is `../../media/whole_body_pick_place_fast.mp4`; its m
 ![Early pair-4 ES residual on scripted IK](../../media/residual_es_sphere_snapshot.gif)
 
 [Download GIF](../../media/residual_es_sphere_snapshot.gif?raw=1) | [Full MP4](../../media/residual_es_sphere_snapshot.mp4)
+## Shared worm drive and recovery
+
+The current model uses a single-start worm and 15 teeth per finger wheel. Run count_gear_teeth.py to verify all six CAD meshes. The three fingers share the same nominal angle, with small deviations from clearance and load. A 60 degree command reached 56.06, 56.04 and 56.04 degrees at the end of the opening phase. Motor parameters remain provisional. The [15-tooth corrected grid](../../results/worm_corrected_15t.json) passed 23/27 cases including two retries. Current runs use the _15t filename suffix.
+
+### Earlier 20-tooth assumption
+
+From tools/manipulation in the standalone environment run `python view_worm.py --shape sphere --grams 50 --offset 10 12` to see a retry. Run `python worm_trials.py` for the corrected grid or add `--baseline` to omit the in-hand position correction. Both versions use the same transmission and retry. Reports go to [baseline](../../results/worm_trials.json) and [corrected](../../results/worm_corrected.json).
+
+Each worm rotates separately from its housing. Three independently hinged finger wheels engage opposite flanks of a shared shaft through compliant joint constraints. Each has about 5 mm total tip travel between flanks. Contact loads reflect to the shaft. The model uses a provisional single-start worm, 20 teeth, 0.035 N m motor torque, 55% torque derating, 0.003 N m shaft friction, and viscous drag based on 32 rad/s. These assumptions need measurements. Backdrive resistance is finite. Tooth sliding, wear and lead-angle-dependent locking are approximated. The 60 degree command produced about 55 degrees at the end of opening. A multi-turn input is required at this assumed ratio.
+
+The 27 deterministic cases combine 25/50/100 g, 50 mm sphere/cube/cylinder, and XY offsets (0,0), (-8,-10), (+10,+12) mm from (85,-280) mm. Cylinder height is 50 mm. Grasp failure or loss triggers one open, retreat and reacquisition using simulator coordinates within a bounded region. The retry lowers 4 mm farther. The correction estimates in-hand XY offset at lift and compensates up to 16 mm per axis. Final checks include >40 mm lift, release, <25 mm error, 0.5 s settling and four supporting feet sampled at 50 Hz.
+
+The original grid passed 19/27 and the correction passed 22/27 (sphere 8/9, box 5/9, cylinder 9/9). The 50 g sphere at (+10,+12) recovered. The 100 g sphere there lost grasp twice. Four boxes failed the combined placement checks. These runs used the same grid for development and evaluation. Hardware reliability and performance on unseen cases remain open.

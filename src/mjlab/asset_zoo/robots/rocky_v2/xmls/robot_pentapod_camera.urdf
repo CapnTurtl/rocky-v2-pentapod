@@ -1,0 +1,1221 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="robot_pentapod">
+  <link name="Base_Link">
+    <inertial>
+      <origin xyz="0.823883 1.008236 1.400630" rpy="0 0 0" />
+      <mass value="1.256262" />
+      <inertia ixx="0.006678" ixy="-0.000439" ixz="-0.000887" iyy="0.006694" iyz="-0.000501" izz="0.007271" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Base_Link.obj" />
+      </geometry>
+      <material name="Base_Link_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Base_Link.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Shoulder1">
+    <inertial>
+      <origin xyz="-0.033474 0.038969 0.003803" rpy="0 0 0" />
+      <mass value="0.063163" />
+      <inertia ixx="0.000057" ixy="0.000004" ixz="-0.000003" iyy="0.000055" iyz="0.000003" izz="0.000059" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Shoulder1.obj" />
+      </geometry>
+      <material name="Shoulder1_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Shoulder1.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Limb1">
+    <inertial>
+      <origin xyz="-0.053787 -0.078148 0.003558" rpy="0 0 0" />
+      <mass value="0.124040" />
+      <inertia ixx="0.000522" ixy="-0.000339" ixz="0.000001" iyy="0.000265" iyz="0.000002" izz="0.000742" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Limb1.obj" />
+      </geometry>
+      <material name="Limb1_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Limb1.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Claw1">
+    <inertial>
+      <origin xyz="-0.090551 0.010239 -0.000248" rpy="0 0 0" />
+      <mass value="0.149229" />
+      <inertia ixx="0.000109" ixy="0.000061" ixz="0.000002" iyy="0.000633" iyz="0.000000" izz="0.000631" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Claw1.obj" />
+      </geometry>
+      <material name="Claw1_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Claw1.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Shoulder2">
+    <inertial>
+      <origin xyz="0.025101 0.044822 0.003805" rpy="0 0 0" />
+      <mass value="0.063163" />
+      <inertia ixx="0.000058" ixy="-0.000004" ixz="0.000002" iyy="0.000054" iyz="0.000004" izz="0.000059" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Shoulder2.obj" />
+      </geometry>
+      <material name="Shoulder2_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Shoulder2.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Limb2">
+    <inertial>
+      <origin xyz="-0.046547 -0.082665 0.005105" rpy="0 0 0" />
+      <mass value="0.124040" />
+      <inertia ixx="0.000580" ixy="-0.000310" ixz="0.000001" iyy="0.000207" iyz="0.000002" izz="0.000742" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Limb2.obj" />
+      </geometry>
+      <material name="Limb2_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Limb2.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Wrist2">
+    <inertial>
+      <origin xyz="-0.037112 -0.040755 -0.001909" rpy="0 0 0" />
+      <mass value="0.175244" />
+      <inertia ixx="0.000205" ixy="-0.000060" ixz="0.000000" iyy="0.000194" iyz="0.000001" izz="0.000260" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Wrist2.obj" />
+      </geometry>
+      <material name="Wrist2_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Wrist2.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Worm2">
+    <inertial>
+      <origin xyz="0.000000 0.000002 -0.011174" rpy="0 0 0" />
+      <mass value="0.020204" />
+      <inertia ixx="0.000004" ixy="0.000000" ixz="0.000000" iyy="0.000004" iyz="0.000000" izz="0.000002" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Worm2.obj" />
+      </geometry>
+      <material name="Worm2_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Worm2.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Claw2_1">
+    <inertial>
+      <origin xyz="-0.010717 -0.029183 0.000121" rpy="0 0 0" />
+      <mass value="0.025418" />
+      <inertia ixx="0.000018" ixy="-0.000008" ixz="0.000000" iyy="0.000006" iyz="0.000000" izz="0.000023" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Claw2_1.obj" />
+      </geometry>
+      <material name="Claw2_1_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Claw2_1.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Claw2_2">
+    <inertial>
+      <origin xyz="-0.009843 -0.037171 0.025588" rpy="0 0 0" />
+      <mass value="0.025418" />
+      <inertia ixx="0.000014" ixy="0.000010" ixz="0.000001" iyy="0.000010" iyz="-0.000001" izz="0.000022" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Claw2_2.obj" />
+      </geometry>
+      <material name="Claw2_2_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Claw2_2.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Claw2_3">
+    <inertial>
+      <origin xyz="-0.038488 0.004760 -0.025357" rpy="0 0 0" />
+      <mass value="0.025418" />
+      <inertia ixx="0.000013" ixy="-0.000010" ixz="0.000000" iyy="0.000012" iyz="0.000001" izz="0.000022" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Claw2_3.obj" />
+      </geometry>
+      <material name="Claw2_3_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Claw2_3.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Shoulder3">
+    <inertial>
+      <origin xyz="0.048085 -0.018082 0.003805" rpy="0 0 0" />
+      <mass value="0.063163" />
+      <inertia ixx="0.000053" ixy="0.000003" ixz="0.000004" iyy="0.000059" iyz="-0.000002" izz="0.000059" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Shoulder3.obj" />
+      </geometry>
+      <material name="Shoulder3_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Shoulder3.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Limb3">
+    <inertial>
+      <origin xyz="-0.026169 -0.091189 0.005105" rpy="0 0 0" />
+      <mass value="0.124040" />
+      <inertia ixx="0.000700" ixy="-0.000193" ixz="0.000001" iyy="0.000087" iyz="0.000002" izz="0.000742" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Limb3.obj" />
+      </geometry>
+      <material name="Limb3_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Limb3.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Wrist3">
+    <inertial>
+      <origin xyz="-0.026682 -0.048233 -0.001909" rpy="0 0 0" />
+      <mass value="0.175244" />
+      <inertia ixx="0.000231" ixy="-0.000051" ixz="0.000000" iyy="0.000167" iyz="0.000001" izz="0.000260" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Wrist3.obj" />
+      </geometry>
+      <material name="Wrist3_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Wrist3.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Worm3">
+    <inertial>
+      <origin xyz="0.000172 -0.000054 -0.011652" rpy="0 0 0" />
+      <mass value="0.019897" />
+      <inertia ixx="0.000004" ixy="0.000000" ixz="0.000000" iyy="0.000004" iyz="0.000000" izz="0.000002" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Worm3.obj" />
+      </geometry>
+      <material name="Worm3_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Worm3.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Claw3_1">
+    <inertial>
+      <origin xyz="-0.034353 -0.017625 -0.025259" rpy="0 0 0" />
+      <mass value="0.025418" />
+      <inertia ixx="0.000022" ixy="-0.000003" ixz="0.000000" iyy="0.000002" iyz="0.000001" izz="0.000022" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Claw3_1.obj" />
+      </geometry>
+      <material name="Claw3_1_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Claw3_1.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Claw3_2">
+    <inertial>
+      <origin xyz="-0.038570 -0.004034 -0.025357" rpy="0 0 0" />
+      <mass value="0.025418" />
+      <inertia ixx="0.000017" ixy="-0.000009" ixz="0.000000" iyy="0.000007" iyz="0.000001" izz="0.000022" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Claw3_2.obj" />
+      </geometry>
+      <material name="Claw3_2_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Claw3_2.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Claw3_3">
+    <inertial>
+      <origin xyz="-0.035524 0.017943 -0.025436" rpy="0 0 0" />
+      <mass value="0.025418" />
+      <inertia ixx="0.000009" ixy="-0.000010" ixz="0.000001" iyy="0.000015" iyz="0.000001" izz="0.000022" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Claw3_3.obj" />
+      </geometry>
+      <material name="Claw3_3_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Claw3_3.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Shoulder4">
+    <inertial>
+      <origin xyz="0.004176 -0.051202 0.006202" rpy="0 0 0" />
+      <mass value="0.063163" />
+      <inertia ixx="0.000060" ixy="0.000001" ixz="0.000001" iyy="0.000052" iyz="-0.000004" izz="0.000059" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Shoulder4.obj" />
+      </geometry>
+      <material name="Shoulder4_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Shoulder4.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Limb4">
+    <inertial>
+      <origin xyz="-0.092098 0.022762 -0.003558" rpy="0 0 0" />
+      <mass value="0.124040" />
+      <inertia ixx="0.000072" ixy="0.000168" ixz="-0.000002" iyy="0.000715" iyz="0.000000" izz="0.000742" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Limb4.obj" />
+      </geometry>
+      <material name="Limb4_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Limb4.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Claw4">
+    <inertial>
+      <origin xyz="-0.060941 -0.067753 0.000248" rpy="0 0 0" />
+      <mass value="0.149229" />
+      <inertia ixx="0.000400" ixy="-0.000267" ixz="-0.000001" iyy="0.000342" iyz="-0.000001" izz="0.000631" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Claw4.obj" />
+      </geometry>
+      <material name="Claw4_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Claw4.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Shoulder5">
+    <inertial>
+      <origin xyz="-0.047406 -0.019794 0.006202" rpy="0 0 0" />
+      <mass value="0.063163" />
+      <inertia ixx="0.000053" ixy="-0.000003" ixz="-0.000004" iyy="0.000059" iyz="-0.000002" izz="0.000059" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Shoulder5.obj" />
+      </geometry>
+      <material name="Shoulder5_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Shoulder5.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Limb5">
+    <inertial>
+      <origin xyz="-0.094140 -0.011741 -0.003558" rpy="0 0 0" />
+      <mass value="0.124040" />
+      <inertia ixx="0.000043" ixy="-0.000090" ixz="-0.000002" iyy="0.000744" iyz="0.000000" izz="0.000742" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Limb5.obj" />
+      </geometry>
+      <material name="Limb5_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Limb5.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Claw5">
+    <inertial>
+      <origin xyz="-0.032626 -0.085088 0.000248" rpy="0 0 0" />
+      <mass value="0.149229" />
+      <inertia ixx="0.000571" ixy="-0.000179" ixz="-0.000001" iyy="0.000170" iyz="-0.000002" izz="0.000631" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Claw5.obj" />
+      </geometry>
+      <material name="Claw5_material">
+        <color rgba="0.541 0.576 0.651 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/Claw5.collision.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_0" type="revolute">
+    <parent link="Base_Link" />
+    <child link="Shoulder1" />
+    <origin xyz="0.779750 1.108153 1.368760" rpy="-1.839852 0.464622 -0.602392" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.570796" upper="1.570796" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_5" type="revolute">
+    <parent link="Shoulder1" />
+    <child link="Limb1" />
+    <origin xyz="-0.057254 0.066828 0.002554" rpy="1.271942 -1.432861 2.576506" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.570796" upper="1.570796" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_10" type="revolute">
+    <parent link="Limb1" />
+    <child link="Claw1" />
+    <origin xyz="-0.108419 -0.156881 -0.001000" rpy="0.000000 0.000000 0.000000" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.570796" upper="1.570796" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_1" type="revolute">
+    <parent link="Base_Link" />
+    <child link="Shoulder2" />
+    <origin xyz="0.846340 1.047243 1.310448" rpy="-1.839852 0.464622 -0.602392" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.570796" upper="1.570796" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_6" type="revolute">
+    <parent link="Shoulder2" />
+    <child link="Limb2" />
+    <origin xyz="0.043112 0.076716 0.002548" rpy="1.593880 -0.728117 1.044586" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.570796" upper="1.570796" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_22" type="revolute">
+    <parent link="Limb2" />
+    <child link="Wrist2" />
+    <origin xyz="-0.093883 -0.165989 0.002193" rpy="0.000000 0.000000 0.000000" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.570796" upper="1.570796" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_19" type="revolute">
+    <parent link="Wrist2" />
+    <child link="Worm2" />
+    <origin xyz="-0.075108 -0.074798 -0.001247" rpy="-1.570796 -1.035225 -0.787462" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-3.141593" upper="3.141593" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_17" type="revolute">
+    <parent link="Worm2" />
+    <child link="Claw2_1" />
+    <origin xyz="0.012427 -0.024453 -0.021357" rpy="1.570796 -0.406913 -1.096369" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.570796" upper="1.570796" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_18" type="revolute">
+    <parent link="Worm2" />
+    <child link="Claw2_2" />
+    <origin xyz="-0.016396 0.000891 -0.029157" rpy="1.570796 0.662802 3.092421" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.570796" upper="1.570796" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_19_2" type="revolute">
+    <parent link="Worm2" />
+    <child link="Claw2_3" />
+    <origin xyz="0.008099 0.013757 -0.028936" rpy="1.570796 -0.777064 0.998026" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.570796" upper="1.570796" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_2" type="revolute">
+    <parent link="Base_Link" />
+    <child link="Shoulder3" />
+    <origin xyz="0.929358 1.019293 1.378245" rpy="-1.839852 0.464622 -0.602392" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.570796" upper="1.570796" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_7" type="revolute">
+    <parent link="Shoulder3" />
+    <child link="Limb3" />
+    <origin xyz="0.082322 -0.031097 0.002548" rpy="1.590374 -0.494806 -0.369336" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.570796" upper="1.570796" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_21" type="revolute">
+    <parent link="Limb3" />
+    <child link="Wrist3" />
+    <origin xyz="-0.052953 -0.183201 0.002193" rpy="0.000000 0.000000 0.000000" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.570796" upper="1.570796" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_16" type="revolute">
+    <parent link="Wrist3" />
+    <child link="Worm3" />
+    <origin xyz="-0.055775 -0.090140 -0.001247" rpy="-1.570796 0.436546 -0.554099" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-3.141593" upper="3.141593" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_20" type="revolute">
+    <parent link="Worm3" />
+    <child link="Claw3_1" />
+    <origin xyz="-0.013164 -0.008364 -0.029016" rpy="1.570796 -0.176566 -2.568141" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.570796" upper="1.570796" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_21_2" type="revolute">
+    <parent link="Worm3" />
+    <child link="Claw3_2" />
+    <origin xyz="0.014490 -0.006699 -0.028936" rpy="1.570796 -0.549804 -0.473746" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.570796" upper="1.570796" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_22_2" type="revolute">
+    <parent link="Worm3" />
+    <child link="Claw3_3" />
+    <origin xyz="-0.000941 0.020537 -0.033309" rpy="1.570796 -0.967989 1.620649" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.570796" upper="1.570796" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_3" type="revolute">
+    <parent link="Base_Link" />
+    <child link="Shoulder4" />
+    <origin xyz="0.911363 1.066620 1.476397" rpy="-1.839852 0.464622 -0.602392" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.570796" upper="1.570796" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_8" type="revolute">
+    <parent link="Shoulder4" />
+    <child link="Limb4" />
+    <origin xyz="0.007039 -0.087718 0.004953" rpy="1.643084 -0.975792 1.592111" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.570796" upper="1.570796" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_11" type="revolute">
+    <parent link="Limb4" />
+    <child link="Claw4" />
+    <origin xyz="-0.185216 0.045402 0.001000" rpy="0.000000 0.000000 0.000000" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.570796" upper="1.570796" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_4" type="revolute">
+    <parent link="Base_Link" />
+    <child link="Shoulder5" />
+    <origin xyz="0.813355 1.116502 1.472499" rpy="-1.839852 0.464622 -0.602392" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.570796" upper="1.570796" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_9" type="revolute">
+    <parent link="Shoulder5" />
+    <child link="Limb5" />
+    <origin xyz="-0.081250 -0.033801 0.004953" rpy="1.620209 -0.610058 0.367046" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.570796" upper="1.570796" effort="100" velocity="1.0" />
+  </joint>
+  <joint name="joint_12" type="revolute">
+    <parent link="Limb5" />
+    <child link="Claw5" />
+    <origin xyz="-0.189189 -0.023961 0.001000" rpy="0.000000 0.000000 0.000000" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.570796" upper="1.570796" effort="100" velocity="1.0" />
+  </joint>
+  <link name="a075v_optical_frame">
+    <visual>
+      <origin xyz="0 0 -0.017" rpy="0 0 0" />
+      <geometry>
+        <box size=".036 .036 .028" />
+      </geometry>
+      <material name="camera_black">
+        <color rgba=".09 .10 .12 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="3.469446952e-18 0.1193822201 0.003589641238" rpy="-2.042035225 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.054 0.05 0.004" />
+      </geometry>
+      <material name="bracket_0">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="3.469446952e-18 0.1167092005 0.002227669739" rpy="-2.042035225 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.042 0.038 0.003" />
+      </geometry>
+      <material name="bracket_1">
+        <color rgba=".09 .13 .18 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.021 0.09444885173 0.01838244833" rpy="-1.858924408 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.005 0.02945906044" />
+      </geometry>
+      <material name="bracket_2">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.021 0.112835467 -0.01770331589" rpy="-1.687329573 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.005 0.0307923601" />
+      </geometry>
+      <material name="bracket_3">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.021 0.1030746712 0.001453324375" rpy="-2.927102041 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.004 0.04463801121" />
+      </geometry>
+      <material name="bracket_4">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.021 0.1173732118 0.003127163501" rpy="2.670353756 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.004 0.045" />
+      </geometry>
+      <material name="bracket_5">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.021 0.06789472783 0.01102524072" rpy="-1.823366279 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.005 0.02965863337" />
+      </geometry>
+      <material name="bracket_6">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.021 0.08423838582 -0.02105099415" rpy="-1.687329573 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.005 0.0307923601" />
+      </geometry>
+      <material name="bracket_7">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.021 0.07652054732 -0.005903883235" rpy="-1.021624846 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.004 0.053623638" />
+      </geometry>
+      <material name="bracket_8">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.021 0.0899111069 -0.002448031061" rpy="2.670353756 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.004 0.04" />
+      </geometry>
+      <material name="bracket_9">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.021 0.04111360868 0.004113536377" rpy="-1.823366279 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.005 0.02965863337" />
+      </geometry>
+      <material name="bracket_10">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.021 0.05564130467 -0.0243986724" rpy="-1.687329573 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.005 0.0307923601" />
+      </geometry>
+      <material name="bracket_11">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.021 0.04792346617 -0.009251561486" rpy="-2.768677566 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.004 0.03812478374" />
+      </geometry>
+      <material name="bracket_12">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.021 0.06222200675 -0.00757772236" rpy="2.670353756 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.004 0.036" />
+      </geometry>
+      <material name="bracket_13">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.021 0.0114324747 -0.003714636208" rpy="-1.833012282 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.005 0.03573425559" />
+      </geometry>
+      <material name="bracket_14">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.021 0.0241442087 -0.02866281889" rpy="-1.72028467 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.005 0.03678505426" />
+      </geometry>
+      <material name="bracket_15">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.021 0.0182423322 -0.01707973407" rpy="-1.199556279 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.004 0.05157822102" />
+      </geometry>
+      <material name="bracket_16">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.021 0.0345329066 -0.01270741366" rpy="2.670353756 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.004 0.032" />
+      </geometry>
+      <material name="bracket_17">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.021 0.001043776802 -0.01967004143" rpy="2.670353756 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.01 0.028" />
+      </geometry>
+      <material name="bracket_18">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.015 0.107209349 0.01646679965" rpy="-2.042035225 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <cylinder radius="0.003" length="0.006" />
+      </geometry>
+      <material name="bracket_19">
+        <color rgba=".09 .13 .18 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.015 0.122645026 -0.01382742217" rpy="-2.042035225 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <cylinder radius="0.003" length="0.006" />
+      </geometry>
+      <material name="bracket_20">
+        <color rgba=".09 .13 .18 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.02 1.301042607e-17 -0.017" rpy="-1.570796327 1.099557429 1.570796327" />
+      <geometry>
+        <cylinder radius="0.01" length="0.008" />
+      </geometry>
+      <material name="bracket_21">
+        <color rgba=".10 .33 .47 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.024 1.474514955e-17 -0.017" rpy="-1.570796327 1.099557429 1.570796327" />
+      <geometry>
+        <cylinder radius="0.007" length="0.006" />
+      </geometry>
+      <material name="bracket_22">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.026 1.301042607e-17 -0.017" rpy="-1.570796327 1.099557429 1.570796327" />
+      <geometry>
+        <cylinder radius="0.004" length="0.004" />
+      </geometry>
+      <material name="bracket_23">
+        <color rgba=".09 .13 .18 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.021 0.09444885173 0.01838244833" rpy="-1.858924408 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.005 0.02945906044" />
+      </geometry>
+      <material name="bracket_24">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.021 0.112835467 -0.01770331589" rpy="-1.687329573 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.005 0.0307923601" />
+      </geometry>
+      <material name="bracket_25">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.021 0.1030746712 0.001453324375" rpy="-2.927102041 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.004 0.04463801121" />
+      </geometry>
+      <material name="bracket_26">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.021 0.1173732118 0.003127163501" rpy="2.670353756 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.004 0.045" />
+      </geometry>
+      <material name="bracket_27">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.021 0.06789472783 0.01102524072" rpy="-1.823366279 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.005 0.02965863337" />
+      </geometry>
+      <material name="bracket_28">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.021 0.08423838582 -0.02105099415" rpy="-1.687329573 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.005 0.0307923601" />
+      </geometry>
+      <material name="bracket_29">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.021 0.07652054732 -0.005903883235" rpy="-1.021624846 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.004 0.053623638" />
+      </geometry>
+      <material name="bracket_30">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.021 0.0899111069 -0.002448031061" rpy="2.670353756 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.004 0.04" />
+      </geometry>
+      <material name="bracket_31">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.021 0.04111360868 0.004113536377" rpy="-1.823366279 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.005 0.02965863337" />
+      </geometry>
+      <material name="bracket_32">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.021 0.05564130467 -0.0243986724" rpy="-1.687329573 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.005 0.0307923601" />
+      </geometry>
+      <material name="bracket_33">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.021 0.04792346617 -0.009251561486" rpy="-2.768677566 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.004 0.03812478374" />
+      </geometry>
+      <material name="bracket_34">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.021 0.06222200675 -0.00757772236" rpy="2.670353756 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.004 0.036" />
+      </geometry>
+      <material name="bracket_35">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.021 0.0114324747 -0.003714636208" rpy="-1.833012282 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.005 0.03573425559" />
+      </geometry>
+      <material name="bracket_36">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.021 0.0241442087 -0.02866281889" rpy="-1.72028467 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.005 0.03678505426" />
+      </geometry>
+      <material name="bracket_37">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.021 0.0182423322 -0.01707973407" rpy="-1.199556279 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.004 0.05157822102" />
+      </geometry>
+      <material name="bracket_38">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.021 0.0345329066 -0.01270741366" rpy="2.670353756 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.004 0.032" />
+      </geometry>
+      <material name="bracket_39">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.021 0.001043776802 -0.01967004143" rpy="2.670353756 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.003 0.01 0.028" />
+      </geometry>
+      <material name="bracket_40">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.015 0.107209349 0.01646679965" rpy="-2.042035225 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <cylinder radius="0.003" length="0.006" />
+      </geometry>
+      <material name="bracket_41">
+        <color rgba=".09 .13 .18 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.015 0.122645026 -0.01382742217" rpy="-2.042035225 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <cylinder radius="0.003" length="0.006" />
+      </geometry>
+      <material name="bracket_42">
+        <color rgba=".09 .13 .18 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.02 1.387778781e-17 -0.017" rpy="-1.570796327 1.099557429 1.570796327" />
+      <geometry>
+        <cylinder radius="0.01" length="0.008" />
+      </geometry>
+      <material name="bracket_43">
+        <color rgba=".10 .33 .47 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.024 1.214306433e-17 -0.017" rpy="-1.570796327 1.099557429 1.570796327" />
+      <geometry>
+        <cylinder radius="0.007" length="0.006" />
+      </geometry>
+      <material name="bracket_44">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.026 1.301042607e-17 -0.017" rpy="-1.570796327 1.099557429 1.570796327" />
+      <geometry>
+        <cylinder radius="0.004" length="0.004" />
+      </geometry>
+      <material name="bracket_45">
+        <color rgba=".09 .13 .18 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="3.469446952e-18 0.0935430309 -0.009576083254" rpy="-2.042035225 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.042 0.005 0.004" />
+      </geometry>
+      <material name="bracket_46">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="1.214306433e-17 0.0363488686 -0.01627143976" rpy="-2.042035225 -8.934899541e-18 3.141592654" />
+      <geometry>
+        <box size="0.042 0.005 0.004" />
+      </geometry>
+      <material name="bracket_47">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.008 0.004 -0.003" rpy="2.052972702e-17 8.934899541e-18 -4.315725161e-17" />
+      <geometry>
+        <cylinder radius="0.006" length="0.002" />
+      </geometry>
+      <material name="bracket_48">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.008 0.004 -0.002" rpy="2.052972702e-17 8.934899541e-18 -4.315725161e-17" />
+      <geometry>
+        <cylinder radius="0.005" length="0.002" />
+      </geometry>
+      <material name="bracket_49">
+        <color rgba=".09 .13 .18 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.008 0.004 -0.001" rpy="2.052972702e-17 8.934899541e-18 -4.315725161e-17" />
+      <geometry>
+        <cylinder radius="0.0031" length="0.002" />
+      </geometry>
+      <material name="bracket_50">
+        <color rgba=".10 .33 .47 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.007 0.004 -0.003" rpy="2.052972702e-17 8.934899541e-18 -4.315725161e-17" />
+      <geometry>
+        <cylinder radius="0.006" length="0.002" />
+      </geometry>
+      <material name="bracket_51">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.007 0.004 -0.002" rpy="2.052972702e-17 8.934899541e-18 -4.315725161e-17" />
+      <geometry>
+        <cylinder radius="0.005" length="0.002" />
+      </geometry>
+      <material name="bracket_52">
+        <color rgba=".09 .13 .18 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.007 0.004 -0.001" rpy="2.052972702e-17 8.934899541e-18 -4.315725161e-17" />
+      <geometry>
+        <cylinder radius="0.0031" length="0.002" />
+      </geometry>
+      <material name="bracket_53">
+        <color rgba=".10 .33 .47 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.007 -0.008 -0.003" rpy="2.052972702e-17 8.934899541e-18 -4.315725161e-17" />
+      <geometry>
+        <cylinder radius="0.004" length="0.002" />
+      </geometry>
+      <material name="bracket_54">
+        <color rgba=".55 .61 .69 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.007 -0.008 -0.002" rpy="2.052972702e-17 8.934899541e-18 -4.315725161e-17" />
+      <geometry>
+        <cylinder radius="0.003" length="0.002" />
+      </geometry>
+      <material name="bracket_55">
+        <color rgba=".09 .13 .18 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.007 -0.008 -0.001" rpy="2.052972702e-17 8.934899541e-18 -4.315725161e-17" />
+      <geometry>
+        <cylinder radius="0.0018599999999999999" length="0.002" />
+      </geometry>
+      <material name="bracket_56">
+        <color rgba=".10 .33 .47 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="a075v_mount" type="fixed">
+    <parent link="Base_Link" />
+    <child link="a075v_optical_frame" />
+    <origin xyz="0.9572793513 1.100453808 1.29226819" rpy="2.327099275 -0.7868153546 -0.2315840733" />
+  </joint>
+</robot>

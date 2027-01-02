@@ -1,0 +1,215 @@
+<mujoco model="rocky_pentapod">
+
+
+  <compiler angle="radian" meshdir="meshes" autolimits="true" balanceinertia="true" />
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10" />
+  <default>
+    <joint limited="true" />
+  </default>
+  <visual>
+    <global offwidth="1280" offheight="720" />
+    <headlight ambient="0.4 0.4 0.4" diffuse="0.6 0.6 0.6" />
+  </visual>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.2 0.25 0.3" rgb2="0.25 0.3 0.35" width="256" height="256" />
+    <material name="grid" texture="grid" texrepeat="8 8" reflectance="0.1" />
+    <mesh name="Base_Link_vis" file="../_fixed_vis/Base_Link.obj" />
+    <mesh name="Base_Link_col" file="Base_Link.collision.obj" />
+    <mesh name="Shoulder1_vis" file="../_fixed_vis/Shoulder1.obj" />
+    <mesh name="Shoulder1_col" file="Shoulder1.collision.obj" />
+    <mesh name="Limb1_vis" file="../_fixed_vis/Limb1.obj" />
+    <mesh name="Limb1_col" file="Limb1.collision.obj" />
+    <mesh name="Claw1_vis" file="../_fixed_vis/Claw1.obj" />
+    <mesh name="Claw1_col" file="Claw1.collision.obj" />
+    <mesh name="Shoulder2_vis" file="../_fixed_vis/Shoulder2.obj" />
+    <mesh name="Shoulder2_col" file="Shoulder2.collision.obj" />
+    <mesh name="Limb2_vis" file="../_fixed_vis/Limb2.obj" />
+    <mesh name="Limb2_col" file="Limb2.collision.obj" />
+    <mesh name="Wrist2_vis" file="../_fixed_vis/Wrist2.obj" />
+    <mesh name="Wrist2_col" file="Wrist2.collision.obj" />
+    <mesh name="Worm2_vis" file="../_fixed_vis/Worm2.obj" />
+    <mesh name="Worm2_col" file="Worm2.collision.obj" />
+    <mesh name="Claw2_1_vis" file="../_fixed_vis/Claw2_1.obj" />
+    <mesh name="Claw2_1_col" file="Claw2_1.collision.obj" />
+    <mesh name="Claw2_2_vis" file="../_fixed_vis/Claw2_2.obj" />
+    <mesh name="Claw2_2_col" file="Claw2_2.collision.obj" />
+    <mesh name="Claw2_3_vis" file="../_fixed_vis/Claw2_3.obj" />
+    <mesh name="Claw2_3_col" file="Claw2_3.collision.obj" />
+    <mesh name="Shoulder3_vis" file="../_fixed_vis/Shoulder3.obj" />
+    <mesh name="Shoulder3_col" file="Shoulder3.collision.obj" />
+    <mesh name="Limb3_vis" file="../_fixed_vis/Limb3.obj" />
+    <mesh name="Limb3_col" file="Limb3.collision.obj" />
+    <mesh name="Wrist3_vis" file="../_fixed_vis/Wrist3.obj" />
+    <mesh name="Wrist3_col" file="Wrist3.collision.obj" />
+    <mesh name="Worm3_vis" file="../_fixed_vis/Worm3.obj" />
+    <mesh name="Worm3_col" file="Worm3.collision.obj" />
+    <mesh name="Claw3_1_vis" file="../_fixed_vis/Claw3_1.obj" />
+    <mesh name="Claw3_1_col" file="Claw3_1.collision.obj" />
+    <mesh name="Claw3_2_vis" file="../_fixed_vis/Claw3_2.obj" />
+    <mesh name="Claw3_2_col" file="Claw3_2.collision.obj" />
+    <mesh name="Claw3_3_vis" file="../_fixed_vis/Claw3_3.obj" />
+    <mesh name="Claw3_3_col" file="Claw3_3.collision.obj" />
+    <mesh name="Shoulder4_vis" file="../_fixed_vis/Shoulder4.obj" />
+    <mesh name="Shoulder4_col" file="Shoulder4.collision.obj" />
+    <mesh name="Limb4_vis" file="../_fixed_vis/Limb4.obj" />
+    <mesh name="Limb4_col" file="Limb4.collision.obj" />
+    <mesh name="Claw4_vis" file="../_fixed_vis/Claw4.obj" />
+    <mesh name="Claw4_col" file="Claw4.collision.obj" />
+    <mesh name="Shoulder5_vis" file="../_fixed_vis/Shoulder5.obj" />
+    <mesh name="Shoulder5_col" file="Shoulder5.collision.obj" />
+    <mesh name="Limb5_vis" file="../_fixed_vis/Limb5.obj" />
+    <mesh name="Limb5_col" file="Limb5.collision.obj" />
+    <mesh name="Claw5_vis" file="../_fixed_vis/Claw5.obj" />
+    <mesh name="Claw5_col" file="Claw5.collision.obj" />
+  </asset>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" />
+    <geom name="floor" type="plane" size="0 0 0.05" material="grid" contype="128" conaffinity="95" friction="1.0 0.005 0.0001" />
+    <body name="Base_Link" pos="0 0 0.333">
+      <freejoint name="root" />
+      <inertial pos="0 0 0" mass="1.256262" fullinertia="0.0068326804 0.0070318878 0.0067784319 0.00060296383 0.00028331065 -0.00093967475" />
+      <geom name="Base_Link_vis" type="mesh" mesh="Base_Link_vis" pos="0.54518826 -1.5938588 -0.90524658" quat="-0.19729689 0.12081508 0.77731885 0.58502398" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+      <geom name="Base_Link_col" type="mesh" mesh="Base_Link_col" pos="0.54518826 -1.5938588 -0.90524658" quat="-0.19729689 0.12081508 0.77731885 0.58502398" contype="64" conaffinity="128" group="3" friction="1.0 0.005 0.0001" mass="0" />
+      <body name="Shoulder1" pos="0.086511304 0 0.073909538" quat="-0.31956257 1.0816099e-16 2.1346472e-17 0.94756518">
+        <inertial pos="-0.033474 0.038969 0.003803" mass="0.063163" fullinertia="5.7e-05 5.5e-05 5.9e-05 4e-06 -3e-06 3e-06" />
+        <joint name="joint_0" type="hinge" axis="0 0 1" range="-0.785398 0.785398" damping="0.05" armature="0.005" frictionloss="0.01" />
+        <geom name="Shoulder1_vis" type="mesh" mesh="Shoulder1_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+        <geom name="Shoulder1_col" type="mesh" mesh="Shoulder1_col" pos="0 0 0" quat="1 0 0 0" contype="1" conaffinity="158" group="3" friction="1.0 0.005 0.0001" mass="0" />
+        <body name="Limb1" pos="-0.057254 0.066828 0.002554" quat="-0.20543404 0.63224621 0.28288375 0.69140319">
+          <inertial pos="-0.053787 -0.078148 0.003558" mass="0.12404" fullinertia="0.000522 0.000265 0.000742 -0.000339 1e-06 2e-06" />
+          <joint name="joint_5" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping="0.05" armature="0.005" frictionloss="0.01" />
+          <geom name="Limb1_vis" type="mesh" mesh="Limb1_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+          <geom name="Limb1_col" type="mesh" mesh="Limb1_col" pos="0 0 0" quat="1 0 0 0" contype="1" conaffinity="158" group="3" friction="1.0 0.005 0.0001" mass="0" />
+          <body name="Claw1" pos="-0.108419 -0.156881 -0.001" quat="1 0 0 0">
+            <inertial pos="-0.090551 0.010239 -0.000248" mass="0.149229" fullinertia="0.000109 0.000633 0.000631 6.1e-05 2e-06 0" />
+            <joint name="joint_10" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping="0.05" armature="0.005" frictionloss="0.01" />
+            <geom name="Claw1_vis" type="mesh" mesh="Claw1_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+            <geom name="Claw1_col" type="mesh" mesh="Claw1_col" pos="0 0 0" quat="1 0 0 0" contype="1" conaffinity="158" group="3" friction="1.0 0.005 0.0001" mass="0" />
+            <site name="Claw1_tip" pos="-0.2075 0.0249 -0.0140" size="0.004" rgba="0.1 0.9 0.2 0.9" group="4" />
+          </body>
+        </body>
+      </body>
+      <body name="Shoulder2" pos="0.011190997 -0.07611821 0.06511095" quat="-0.31956257 1.0816099e-16 2.1346472e-17 0.94756518">
+        <inertial pos="0.025101 0.044822 0.003805" mass="0.063163" fullinertia="5.8e-05 5.4e-05 5.9e-05 -4e-06 2e-06 4e-06" />
+        <joint name="joint_1" type="hinge" axis="0 0 1" range="-0.209440 0.209440" damping="0.05" armature="0.005" frictionloss="0.01" />
+        <geom name="Shoulder2_vis" type="mesh" mesh="Shoulder2_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+        <geom name="Shoulder2_col" type="mesh" mesh="Shoulder2_col" pos="0 0 0" quat="1 0 0 0" contype="2" conaffinity="157" group="3" friction="1.0 0.005 0.0001" mass="0" />
+        <body name="Limb2" pos="0.043112 0.076716 0.002548" quat="0.43897435 0.70338622 0.11773794 0.54652276">
+          <inertial pos="-0.046547 -0.082665 0.005105" mass="0.12404" fullinertia="0.00058 0.000207 0.000742 -0.00031 1e-06 2e-06" />
+          <joint name="joint_6" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping="0.05" armature="0.005" frictionloss="0.01" />
+          <geom name="Limb2_vis" type="mesh" mesh="Limb2_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+          <geom name="Limb2_col" type="mesh" mesh="Limb2_col" pos="0 0 0" quat="1 0 0 0" contype="2" conaffinity="157" group="3" friction="1.0 0.005 0.0001" mass="0" />
+          <body name="Wrist2" pos="-0.093883 -0.165989 0.002193" quat="1 0 0 0">
+            <inertial pos="-0.037112 -0.040755 -0.001909" mass="0.175244" fullinertia="0.000205 0.000194 0.00026 -6e-05 0 1e-06" />
+            <joint name="joint_22" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping="0.05" armature="0.005" frictionloss="0.01" />
+            <geom name="Wrist2_vis" type="mesh" mesh="Wrist2_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+            <geom name="Wrist2_col" type="mesh" mesh="Wrist2_col" pos="0 0 0" quat="1 0 0 0" contype="2" conaffinity="157" group="3" friction="1.0 0.005 0.0001" mass="0" />
+            <body name="Worm2" pos="-0.075108 -0.074798 -0.001247" quat="-0.43323348 0.70168779 0.087373658 0.55884599">
+              <inertial pos="0 2e-06 -0.011174" mass="0.020204" fullinertia="4e-06 4e-06 2e-06 0 0 0" />
+              <geom name="Worm2_vis" type="mesh" mesh="Worm2_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+              <geom name="Worm2_col" type="mesh" mesh="Worm2_col" pos="0 0 0" quat="1 0 0 0" contype="2" conaffinity="157" group="3" friction="1.0 0.005 0.0001" mass="0" />
+              <body name="Claw2_1" pos="0.012427 -0.024453 -0.021357" quat="0.66550594 0.51659041 -0.48283973 -0.23896023">
+                <inertial pos="-0.010717 -0.029183 0.000121" mass="0.025418" fullinertia="1.8e-05 6e-06 2.3e-05 -8e-06 0 0" />
+                <geom name="Claw2_1_vis" type="mesh" mesh="Claw2_1_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+                <geom name="Claw2_1_col" type="mesh" mesh="Claw2_1_col" pos="0 0 0" quat="1 0 0 0" contype="2" conaffinity="157" group="3" friction="1.0 0.005 0.0001" mass="0" />
+                <site name="Claw2_1_tip" pos="-0.0373 -0.0708 0.0092" size="0.004" rgba="0.1 0.9 0.2 0.9" group="4" />
+              </body>
+              <body name="Claw2_2" pos="-0.016396 0.000891 -0.029157" quat="0.24643763 -0.21356331 0.674085 0.66277343">
+                <inertial pos="-0.009843 -0.037171 0.025588" mass="0.025418" fullinertia="1.4e-05 1e-05 2.2e-05 1e-05 1e-06 -1e-06" />
+                <geom name="Claw2_2_vis" type="mesh" mesh="Claw2_2_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+                <geom name="Claw2_2_col" type="mesh" mesh="Claw2_2_col" pos="0 0 0" quat="1 0 0 0" contype="2" conaffinity="157" group="3" friction="1.0 0.005 0.0001" mass="0" />
+                <site name="Claw2_2_tip" pos="0.0145 -0.0791 0.0190" size="0.004" rgba="0.1 0.9 0.2 0.9" group="4" />
+              </body>
+              <body name="Claw2_3" pos="0.008099 0.013757 -0.028936" quat="0.44640924 0.70279561 0.077962945 0.54837843">
+                <inertial pos="-0.038488 0.00476 -0.025357" mass="0.025418" fullinertia="1.3e-05 1.2e-05 2.2e-05 -1e-05 0 1e-06" />
+                <geom name="Claw2_3_vis" type="mesh" mesh="Claw2_3_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+                <geom name="Claw2_3_col" type="mesh" mesh="Claw2_3_col" pos="0 0 0" quat="1 0 0 0" contype="2" conaffinity="157" group="3" friction="1.0 0.005 0.0001" mass="0" />
+                <site name="Claw2_3_tip" pos="-0.0770 -0.0248 -0.0191" size="0.004" rgba="0.1 0.9 0.2 0.9" group="4" />
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="Shoulder3" pos="-0.085853509 -0.022798555 0.062110563" quat="-0.31956257 1.0816099e-16 2.1346472e-17 0.94756518">
+        <inertial pos="0.048085 -0.018082 0.003805" mass="0.063163" fullinertia="5.3e-05 5.9e-05 5.9e-05 3e-06 4e-06 -2e-06" />
+        <joint name="joint_2" type="hinge" axis="0 0 1" range="-0.523599 0.523599" damping="0.05" armature="0.005" frictionloss="0.01" />
+        <geom name="Shoulder3_vis" type="mesh" mesh="Shoulder3_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+        <geom name="Shoulder3_col" type="mesh" mesh="Shoulder3_col" pos="0 0 0" quat="1 0 0 0" contype="4" conaffinity="155" group="3" friction="1.0 0.005 0.0001" mass="0" />
+        <body name="Limb3" pos="0.082322 -0.031097 0.002548" quat="0.69939641 0.64900126 -0.29565451 0.047227582">
+          <inertial pos="-0.026169 -0.091189 0.005105" mass="0.12404" fullinertia="0.0007 8.7e-05 0.000742 -0.000193 1e-06 2e-06" />
+          <joint name="joint_7" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping="0.05" armature="0.005" frictionloss="0.01" />
+          <geom name="Limb3_vis" type="mesh" mesh="Limb3_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+          <geom name="Limb3_col" type="mesh" mesh="Limb3_col" pos="0 0 0" quat="1 0 0 0" contype="4" conaffinity="155" group="3" friction="1.0 0.005 0.0001" mass="0" />
+          <body name="Wrist3" pos="-0.052953 -0.183201 0.002193" quat="1 0 0 0">
+            <inertial pos="-0.026682 -0.048233 -0.001909" mass="0.175244" fullinertia="0.000231 0.000167 0.00026 -5.1e-05 0 1e-06" />
+            <joint name="joint_21" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping="0.05" armature="0.005" frictionloss="0.01" />
+            <geom name="Wrist3_vis" type="mesh" mesh="Wrist3_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+            <geom name="Wrist3_col" type="mesh" mesh="Wrist3_col" pos="0 0 0" quat="1 0 0 0" contype="4" conaffinity="155" group="3" friction="1.0 0.005 0.0001" mass="0" />
+            <body name="Worm3" pos="-0.055775 -0.09014 -0.001247" quat="0.70588582 -0.62212337 0.33609875 -0.041537391">
+              <inertial pos="0.000172 -5.4e-05 -0.011652" mass="0.019897" fullinertia="4e-06 4e-06 2e-06 0 0 0" />
+              <geom name="Worm3_vis" type="mesh" mesh="Worm3_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+              <geom name="Worm3_col" type="mesh" mesh="Worm3_col" pos="0 0 0" quat="1 0 0 0" contype="4" conaffinity="155" group="3" friction="1.0 0.005 0.0001" mass="0" />
+              <body name="Claw3_1" pos="-0.013164 -0.008364 -0.029016" quat="-0.25899962 -0.13940108 0.69322953 0.65796608">
+                <inertial pos="-0.034353 -0.017625 -0.025259" mass="0.025418" fullinertia="2.2e-05 2e-06 2.2e-05 -3e-06 0 1e-06" />
+                <geom name="Claw3_1_vis" type="mesh" mesh="Claw3_1_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+                <geom name="Claw3_1_col" type="mesh" mesh="Claw3_1_col" pos="0 0 0" quat="1 0 0 0" contype="4" conaffinity="155" group="3" friction="1.0 0.005 0.0001" mass="0" />
+                <site name="Claw3_1_tip" pos="-0.0493 -0.0637 -0.0187" size="0.004" rgba="0.1 0.9 0.2 0.9" group="4" />
+              </body>
+              <body name="Claw3_2" pos="0.01449 -0.006699 -0.028936" quat="0.70659563 0.61650975 -0.3462883 0.026884026">
+                <inertial pos="-0.03857 -0.004034 -0.025357" mass="0.025418" fullinertia="1.7e-05 7e-06 2.2e-05 -9e-06 0 1e-06" />
+                <geom name="Claw3_2_vis" type="mesh" mesh="Claw3_2_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+                <geom name="Claw3_2_col" type="mesh" mesh="Claw3_2_col" pos="0 0 0" quat="1 0 0 0" contype="4" conaffinity="155" group="3" friction="1.0 0.005 0.0001" mass="0" />
+                <site name="Claw3_2_tip" pos="-0.0694 -0.0415 -0.0191" size="0.004" rgba="0.1 0.9 0.2 0.9" group="4" />
+              </body>
+              <body name="Claw3_3" pos="-0.000941 0.020537 -0.033309" quat="0.19301796 0.66978934 0.22667632 0.68025301">
+                <inertial pos="-0.035524 0.017943 -0.025436" mass="0.025418" fullinertia="9e-06 1.5e-05 2.2e-05 -1e-05 1e-06 1e-06" />
+                <geom name="Claw3_3_vis" type="mesh" mesh="Claw3_3_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+                <geom name="Claw3_3_col" type="mesh" mesh="Claw3_3_col" pos="0 0 0" quat="1 0 0 0" contype="4" conaffinity="155" group="3" friction="1.0 0.005 0.0001" mass="0" />
+                <site name="Claw3_3_tip" pos="-0.0787 -0.0031 -0.0199" size="0.004" rgba="0.1 0.9 0.2 0.9" group="4" />
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="Shoulder4" pos="-0.066201339 0.085473894 0.071509973" quat="-0.31956257 1.0816099e-16 2.1346472e-17 0.94756518">
+        <inertial pos="0.004176 -0.051202 0.006202" mass="0.063163" fullinertia="6e-05 5.2e-05 5.9e-05 1e-06 1e-06 -4e-06" />
+        <joint name="joint_3" type="hinge" axis="0 0 1" range="-0.523599 0.523599" damping="0.05" armature="0.005" frictionloss="0.01" />
+        <geom name="Shoulder4_vis" type="mesh" mesh="Shoulder4_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+        <geom name="Shoulder4_col" type="mesh" mesh="Shoulder4_col" pos="0 0 0" quat="1 0 0 0" contype="8" conaffinity="151" group="3" friction="1.0 0.005 0.0001" mass="0" />
+        <body name="Limb4" pos="0.007039 -0.087718 0.004953" quat="0.17558089 0.68058669 0.23883716 0.67002233">
+          <inertial pos="-0.092098 0.022762 -0.003558" mass="0.12404" fullinertia="7.2e-05 0.000715 0.000742 0.000168 -2e-06 0" />
+          <joint name="joint_8" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping="0.05" armature="0.005" frictionloss="0.01" />
+          <geom name="Limb4_vis" type="mesh" mesh="Limb4_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+          <geom name="Limb4_col" type="mesh" mesh="Limb4_col" pos="0 0 0" quat="1 0 0 0" contype="8" conaffinity="151" group="3" friction="1.0 0.005 0.0001" mass="0" />
+          <body name="Claw4" pos="-0.185216 0.045402 0.001" quat="1 0 0 0">
+            <inertial pos="-0.060941 -0.067753 0.000248" mass="0.149229" fullinertia="0.0004 0.000342 0.000631 -0.000267 -1e-06 -1e-06" />
+            <joint name="joint_11" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping="0.05" armature="0.005" frictionloss="0.01" />
+            <geom name="Claw4_vis" type="mesh" mesh="Claw4_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+            <geom name="Claw4_col" type="mesh" mesh="Claw4_col" pos="0 0 0" quat="1 0 0 0" contype="8" conaffinity="151" group="3" friction="1.0 0.005 0.0001" mass="0" />
+            <site name="Claw4_tip" pos="-0.1387 -0.1563 0.0140" size="0.004" rgba="0.1 0.9 0.2 0.9" group="4" />
+          </body>
+        </body>
+      </body>
+      <body name="Shoulder5" pos="0.042844143 0.10024073 0.0715101" quat="-0.31956257 1.0816099e-16 2.1346472e-17 0.94756518">
+        <inertial pos="-0.047406 -0.019794 0.006202" mass="0.063163" fullinertia="5.3e-05 5.9e-05 5.9e-05 -3e-06 -4e-06 -2e-06" />
+        <joint name="joint_4" type="hinge" axis="0 0 1" range="-0.436332 0.436332" damping="0.05" armature="0.005" frictionloss="0.01" />
+        <geom name="Shoulder5_vis" type="mesh" mesh="Shoulder5_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+        <geom name="Shoulder5_col" type="mesh" mesh="Shoulder5_col" pos="0 0 0" quat="1 0 0 0" contype="16" conaffinity="143" group="3" friction="1.0 0.005 0.0001" mass="0" />
+        <body name="Limb5" pos="-0.08125 -0.033801 0.004953" quat="0.60685476 0.71710392 -0.077481625 0.33389499">
+          <inertial pos="-0.09414 -0.011741 -0.003558" mass="0.12404" fullinertia="4.3e-05 0.000744 0.000742 -9e-05 -2e-06 0" />
+          <joint name="joint_9" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping="0.05" armature="0.005" frictionloss="0.01" />
+          <geom name="Limb5_vis" type="mesh" mesh="Limb5_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+          <geom name="Limb5_col" type="mesh" mesh="Limb5_col" pos="0 0 0" quat="1 0 0 0" contype="16" conaffinity="143" group="3" friction="1.0 0.005 0.0001" mass="0" />
+          <body name="Claw5" pos="-0.189189 -0.023961 0.001" quat="1 0 0 0">
+            <inertial pos="-0.032626 -0.085088 0.000248" mass="0.149229" fullinertia="0.000571 0.00017 0.000631 -0.000179 -1e-06 -2e-06" />
+            <joint name="joint_12" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping="0.05" armature="0.005" frictionloss="0.01" />
+            <geom name="Claw5_vis" type="mesh" mesh="Claw5_vis" pos="0 0 0" quat="1 0 0 0" rgba="0.541 0.576 0.651 1" contype="0" conaffinity="0" group="1" mass="0" />
+            <geom name="Claw5_col" type="mesh" mesh="Claw5_col" pos="0 0 0" quat="1 0 0 0" contype="16" conaffinity="143" group="3" friction="1.0 0.005 0.0001" mass="0" />
+            <site name="Claw5_tip" pos="-0.0735 -0.1957 0.0140" size="0.004" rgba="0.1 0.9 0.2 0.9" group="4" />
+          </body>
+        </body>
+      </body>
+    <camera name="a075v_depth" pos="-0.06258876241 -0.08305809304 0.165" xyaxes="-0.79863551 0.6018150232 0 -0.2732183031 -0.3625729343 0.8910065242" fovy="55" resolution="320 240" /><camera name="a075v_rgb" pos="-0.06258876241 -0.08305809304 0.165" xyaxes="-0.79863551 0.6018150232 0 -0.2732183031 -0.3625729343 0.8910065242" fovy="104.82" resolution="1600 1200" /><geom name="a075v_shell" type="box" pos="-0.0534730035 -0.0709610724 0.1727178385" quat="-0.1657912275 0.2705466944 0.8085788372 -0.4954977487" size=".018 .018 .014" mass="0" contype="0" conaffinity="0" rgba=".09 .10 .12 1" group="1" /><geom name="mount_0" type="box" pos="-0.03189619623 -0.04232768203 0.057" quat="0.9483236552 0 0 -0.3173046564" size="0.027 0.025 0.002" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_1" type="box" pos="-0.03189619623 -0.04232768203 0.06" quat="0.9483236552 0 0 -0.3173046564" size="0.021 0.019 0.0015" mass="0" contype="0" conaffinity="0" rgba=".09 .13 .18 1" group="1" /><geom name="mount_2" type="box" pos="-0.06341201001 -0.04925613654 0.0725" quat="0.9443518201 0.08670291156 -0.0290103884 -0.315975699" size="0.0015 0.0025 0.01472953022" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_3" type="box" pos="-0.03903850157 -0.01691139839 0.0725" quat="0.9334484092 0.1673075682 -0.05598032924 -0.3123274687" size="0.0015 0.0025 0.01539618005" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_4" type="box" pos="-0.05197752457 -0.03408206185 0.0725" quat="0.8569713364 -0.4061008293 0.1358794367 -0.2867385981" size="0.0015 0.002 0.02231900561" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_5" type="box" pos="-0.04896844945 -0.0300888843 0.059" quat="0.6705660874 -0.6705660874 0.2243682742 -0.2243682742" size="0.0015 0.002 0.0225" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_6" type="box" pos="-0.06672199263 -0.05364863185 0.0995" quat="0.9426611561 0.103478016 -0.03462325981 -0.3154100107" size="0.0015 0.0025 0.01482931669" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_7" type="box" pos="-0.0450566518 -0.02489775349 0.0995" quat="0.9334484092 0.1673075682 -0.05598032924 -0.3123274687" size="0.0015 0.0025 0.01539618005" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_8" type="box" pos="-0.05528750719 -0.03847455716 0.0995" quat="0.8275492516 0.4631198454 -0.1549577326 -0.2768941062" size="0.0015 0.002 0.026811819" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_9" type="box" pos="-0.05348206212 -0.03607865063 0.086" quat="0.6705660874 -0.6705660874 0.2243682742 -0.2243682742" size="0.0015 0.002 0.02" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_10" type="box" pos="-0.07033288277 -0.05844044491 0.1265" quat="0.9426611561 0.103478016 -0.03462325981 -0.3154100107" size="0.0015 0.0025 0.01482931669" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_11" type="box" pos="-0.05107480203 -0.03288410859 0.1265" quat="0.9334484092 0.1673075682 -0.05598032924 -0.3123274687" size="0.0015 0.0025 0.01539618005" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_12" type="box" pos="-0.06130565742 -0.04646091226 0.1265" quat="0.8864187006 -0.3370157893 0.1127639057 -0.2965915483" size="0.0015 0.002 0.01906239187" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_13" type="box" pos="-0.05829658231 -0.04246773471 0.113" quat="0.6705660874 -0.6705660874 0.2243682742 -0.2243682742" size="0.0015 0.002 0.018" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_14" type="box" pos="-0.07424468042 -0.06363157572 0.1565" quat="0.943149265 0.09893037387 -0.03310164005 -0.3155733297" size="0.0015 0.0025 0.01786712779" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_15" type="box" pos="-0.05739385977 -0.04126978144 0.1565" quat="0.9360783858 0.1519046102 -0.05082657158 -0.3132074466" size="0.0015 0.0025 0.01839252713" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_16" type="box" pos="-0.06521745507 -0.05165204307 0.1565" quat="0.865423886 0.3877618503 -0.1297433002 -0.2895667816" size="0.0015 0.002 0.02578911051" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_17" type="box" pos="-0.06311110249 -0.04885681879 0.14" quat="0.6705660874 -0.6705660874 0.2243682742 -0.2243682742" size="0.0015 0.002 0.016" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_18" type="box" pos="-0.0685274377 -0.05604453838 0.173" quat="0.6705660874 -0.6705660874 0.2243682742 -0.2243682742" size="0.0015 0.005 0.014" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_19" type="cylinder" pos="-0.05410658427 -0.04687726036 0.062" quat="0.9483236552 0 0 -0.3173046564" size="0.003 0.003" mass="0" contype="0" conaffinity="0" rgba=".09 .13 .18 1" group="1" /><geom name="mount_20" type="cylinder" pos="-0.03364487348 -0.01972365301 0.062" quat="0.9483236552 0 0 -0.3173046564" size="0.003 0.003" mass="0" contype="0" conaffinity="0" rgba=".09 .13 .18 1" group="1" /><geom name="mount_21" type="cylinder" pos="-0.06944571371 -0.05892477193 0.1727178385" quat="0.6328141558 0.6328141558 0.3155094994 0.3155094994" size="0.01 0.004" mass="0" contype="0" conaffinity="0" rgba=".10 .33 .47 1" group="1" /><geom name="mount_22" type="cylinder" pos="-0.07264025575 -0.05651751184 0.1727178385" quat="0.6328141558 0.6328141558 0.3155094994 0.3155094994" size="0.007 0.003" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_23" type="cylinder" pos="-0.07423752677 -0.05531388179 0.1727178385" quat="0.6328141558 0.6328141558 0.3155094994 0.3155094994" size="0.004 0.002" mass="0" contype="0" conaffinity="0" rgba=".09 .13 .18 1" group="1" /><geom name="mount_24" type="box" pos="-0.02986931858 -0.07453236751 0.0725" quat="0.9443518201 0.08670291156 -0.0290103884 -0.315975699" size="0.0015 0.0025 0.01472953022" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_25" type="box" pos="-0.005495810146 -0.04218762936 0.0725" quat="0.9334484092 0.1673075682 -0.05598032924 -0.3123274687" size="0.0015 0.0025 0.01539618005" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_26" type="box" pos="-0.01843483314 -0.05935829282 0.0725" quat="0.8569713364 -0.4061008293 0.1358794367 -0.2867385981" size="0.0015 0.002 0.02231900561" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_27" type="box" pos="-0.01542575803 -0.05536511527 0.059" quat="0.6705660874 -0.6705660874 0.2243682742 -0.2243682742" size="0.0015 0.002 0.0225" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_28" type="box" pos="-0.03317930121 -0.07892486282 0.0995" quat="0.9426611561 0.103478016 -0.03462325981 -0.3154100107" size="0.0015 0.0025 0.01482931669" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_29" type="box" pos="-0.01151396038 -0.05017398446 0.0995" quat="0.9334484092 0.1673075682 -0.05598032924 -0.3123274687" size="0.0015 0.0025 0.01539618005" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_30" type="box" pos="-0.02174481577 -0.06375078813 0.0995" quat="0.8275492516 0.4631198454 -0.1549577326 -0.2768941062" size="0.0015 0.002 0.026811819" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_31" type="box" pos="-0.0199393707 -0.0613548816 0.086" quat="0.6705660874 -0.6705660874 0.2243682742 -0.2243682742" size="0.0015 0.002 0.02" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_32" type="box" pos="-0.03679019135 -0.08371667588 0.1265" quat="0.9426611561 0.103478016 -0.03462325981 -0.3154100107" size="0.0015 0.0025 0.01482931669" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_33" type="box" pos="-0.01753211061 -0.05816033956 0.1265" quat="0.9334484092 0.1673075682 -0.05598032924 -0.3123274687" size="0.0015 0.0025 0.01539618005" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_34" type="box" pos="-0.027762966 -0.07173714323 0.1265" quat="0.8864187006 -0.3370157893 0.1127639057 -0.2965915483" size="0.0015 0.002 0.01906239187" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_35" type="box" pos="-0.02475389089 -0.06774396568 0.113" quat="0.6705660874 -0.6705660874 0.2243682742 -0.2243682742" size="0.0015 0.002 0.018" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_36" type="box" pos="-0.040701989 -0.0889078067 0.1565" quat="0.943149265 0.09893037387 -0.03310164005 -0.3155733297" size="0.0015 0.0025 0.01786712779" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_37" type="box" pos="-0.02385116835 -0.06654601241 0.1565" quat="0.9360783858 0.1519046102 -0.05082657158 -0.3132074466" size="0.0015 0.0025 0.01839252713" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_38" type="box" pos="-0.03167476365 -0.07692827405 0.1565" quat="0.865423886 0.3877618503 -0.1297433002 -0.2895667816" size="0.0015 0.002 0.02578911051" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_39" type="box" pos="-0.02956841107 -0.07413304976 0.14" quat="0.6705660874 -0.6705660874 0.2243682742 -0.2243682742" size="0.0015 0.002 0.016" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_40" type="box" pos="-0.03498474628 -0.08132076935 0.173" quat="0.6705660874 -0.6705660874 0.2243682742 -0.2243682742" size="0.0015 0.005 0.014" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_41" type="cylinder" pos="-0.03014751897 -0.06493171105 0.062" quat="0.9483236552 0 0 -0.3173046564" size="0.003 0.003" mass="0" contype="0" conaffinity="0" rgba=".09 .13 .18 1" group="1" /><geom name="mount_42" type="cylinder" pos="-0.009685808183 -0.03777810371 0.062" quat="0.9483236552 0 0 -0.3173046564" size="0.003 0.003" mass="0" contype="0" conaffinity="0" rgba=".09 .13 .18 1" group="1" /><geom name="mount_43" type="cylinder" pos="-0.0375002933 -0.08299737286 0.1727178385" quat="0.6328141558 0.6328141558 0.3155094994 0.3155094994" size="0.01 0.004" mass="0" contype="0" conaffinity="0" rgba=".10 .33 .47 1" group="1" /><geom name="mount_44" type="cylinder" pos="-0.03430575126 -0.08540463295 0.1727178385" quat="0.6328141558 0.6328141558 0.3155094994 0.3155094994" size="0.007 0.003" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_45" type="cylinder" pos="-0.03270848024 -0.086608263 0.1727178385" quat="0.6328141558 0.6328141558 0.3155094994 0.3155094994" size="0.004 0.002" mass="0" contype="0" conaffinity="0" rgba=".09 .13 .18 1" group="1" /><geom name="mount_46" type="box" pos="-0.03189619623 -0.04232768203 0.086" quat="0.9483236552 0 0 -0.3173046564" size="0.021 0.0025 0.002" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_47" type="box" pos="-0.04393249669 -0.05830039223 0.14" quat="0.9483236552 0 0 -0.3173046564" size="0.021 0.0025 0.002" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_48" type="cylinder" pos="-0.05349814178 -0.08428755314 0.1627979454" quat="-0.1657912275 0.2705466944 0.8085788372 -0.4954977487" size="0.006 0.001" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_49" type="cylinder" pos="-0.05403436289 -0.08499914259 0.1623439549" quat="-0.1657912275 0.2705466944 0.8085788372 -0.4954977487" size="0.005 0.001" mass="0" contype="0" conaffinity="0" rgba=".09 .13 .18 1" group="1" /><geom name="mount_50" type="cylinder" pos="-0.054570584 -0.08571073204 0.1618899644" quat="-0.1657912275 0.2705466944 0.8085788372 -0.4954977487" size="0.0031 0.001" mass="0" contype="0" conaffinity="0" rgba=".10 .33 .47 1" group="1" /><geom name="mount_51" type="cylinder" pos="-0.06547767443 -0.0752603278 0.1627979454" quat="-0.1657912275 0.2705466944 0.8085788372 -0.4954977487" size="0.006 0.001" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_52" type="cylinder" pos="-0.06601389554 -0.07597191725 0.1623439549" quat="-0.1657912275 0.2705466944 0.8085788372 -0.4954977487" size="0.005 0.001" mass="0" contype="0" conaffinity="0" rgba=".09 .13 .18 1" group="1" /><geom name="mount_53" type="cylinder" pos="-0.06655011665 -0.0766835067 0.1618899644" quat="-0.1657912275 0.2705466944 0.8085788372 -0.4954977487" size="0.0031 0.001" mass="0" contype="0" conaffinity="0" rgba=".10 .33 .47 1" group="1" /><geom name="mount_54" type="cylinder" pos="-0.06875629407 -0.07961120301 0.1734900237" quat="-0.1657912275 0.2705466944 0.8085788372 -0.4954977487" size="0.004 0.001" mass="0" contype="0" conaffinity="0" rgba=".55 .61 .69 1" group="1" /><geom name="mount_55" type="cylinder" pos="-0.06929251518 -0.08032279246 0.1730360332" quat="-0.1657912275 0.2705466944 0.8085788372 -0.4954977487" size="0.003 0.001" mass="0" contype="0" conaffinity="0" rgba=".09 .13 .18 1" group="1" /><geom name="mount_56" type="cylinder" pos="-0.06982873629 -0.08103438191 0.1725820427" quat="-0.1657912275 0.2705466944 0.8085788372 -0.4954977487" size="0.00186 0.001" mass="0" contype="0" conaffinity="0" rgba=".10 .33 .47 1" group="1" /></body>
+  </worldbody>
+
+</mujoco>
